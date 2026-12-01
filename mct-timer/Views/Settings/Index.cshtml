@@ -5,77 +5,72 @@
 }
 
 <div id="gbmainbg">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/door.png" title="logout" onclick="javascript:location.href = '/logout'" />
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-        <img class="option" src="~/icons/gear-w.png" title="settings" onclick="javascript:location.href='/sets'" />
-        <img class="option" src="~/icons/info-w.png" title="info" onclick="javascript:location.href='/info'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/logout" title="Sign out"><img class="option" src="~/icons/door.png" alt="Sign out" /></a>
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/sets" title="Settings"><img class="option" src="~/icons/gear-w.png" alt="Settings" /></a>
+        <a href="/info" title="Help"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
     <div id="loc" class="location">
-        <img class="option" src="~/icons/location-w.png" title="image info" />
+        <img class="option" src="~/icons/location-w.png" alt="" />
     </div>
     <div id="location-info">
         Turkey, Caldam
     </div>
 
 
-    <div class="form" style="width:600px" id="settings">
-        <h1>@ViewData["Title"]</h1>
-        <span class="info" style="font-size:18pt">
-            You can configure following defaults for your timer profile:
-        </span>
+    <main class="form form-wide" id="settings">
+        <h1>Settings</h1>
+        <p class="info">
+            Set the defaults for your timer profile, and then select <b>Save</b>.
+        </p>
         <form asp-action="Index" asp-controller="Settings" id="form-settings" name="form-settings">
-            <table>
-                <tr>
-                    <td style="text-align:right"><span class="control-label">Default TZ:</span></td>
-                    <td>
-                        <select name="DefTZ" id="DefTZ" style="padding:3px;margin:10px;font-size:13pt">
+            <div class="field-row">
+                <label for="DefTZ" class="field-label">Default time zone</label>
+                <select name="DefTZ" id="DefTZ" style="padding:3px;font-size:13pt;max-width:100%">
 
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="text-align:right"><span class="control-label">12h or 24h: </span></td>
-                    <td>
-                        <select name="Ampm" id="Ampm"
-                                style="padding:3px;margin:10px;font-size:13pt">
-                            @if (Model.Ampm)
-                            {
-                                <option selected="selected" value="true">12h</option>
-                                <option value="false">24h</option>
+                </select>
+            </div>
+            <div class="field-row">
+                <label for="Ampm" class="field-label">Time format</label>
+                <select name="Ampm" id="Ampm"
+                        style="padding:3px;font-size:13pt">
+                    @if (Model.Ampm)
+                    {
+                        <option selected="selected" value="true">12-hour</option>
+                        <option value="false">24-hour</option>
 
-                            }
-                            else
-                            {
-                                <option value="true">12h</option>
-                                <option value="false" selected="selected">24h</option>
-                            }
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="text-align:right"><span class="control-label">Language:</span></td>
-                    <td>
-                        <select name="Language" id="Language" style="margin:10px;padding:3px;font-size:13pt">
-                        @foreach (int lng in typeof(User.Languages).GetEnumValues())
-                        {
-                                      <option selected=""
-                                      value="@lng">@typeof(User.Languages).GetEnumName(lng)</option>
-                        }
-                    </select>
-                    </td>
-                </tr>
-            </table>
+                    }
+                    else
+                    {
+                        <option value="true">12-hour</option>
+                        <option value="false" selected="selected">24-hour</option>
+                    }
+                </select>
+            </div>
+            <div class="field-row">
+                <label for="Language" class="field-label">Language</label>
+                <select name="Language" id="Language" style="padding:3px;font-size:13pt">
+                @foreach (int lng in typeof(User.Languages).GetEnumValues())
+                {
+                    <option selected="@((int)Model.Language == lng)"
+                            value="@lng">@typeof(User.Languages).GetEnumName(lng)</option>
+                }
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="submit">Save</button>
+            </div>
         </form>
-        <br />
 
-        <span class="info" style="font-size:18pt">
-            You also can customize backgrounds by loading your favorite images.
-        </span>
+        <h2 class="field-label" style="margin-top:24px">Backgrounds</h2>
+        <p class="info">
+            Choose which backgrounds appear while a timer runs, or add your own.
+        </p>
 
-        <div>
-            <button type="button" id="cBg" class="submit" style="width:unset;margin:10px;padding:20px; height:unset">Custom<br />Backgrounds</button>
-            <button type="button" id="dBg"  class="back" style="width:unset;margin:10px;padding:20px; height:unset">Default<br />Backgrounds</button>
+        <div class="form-actions">
+            <a href="/cbg" id="cBg" class="submit">Custom backgrounds</a>
+            <a href="/dbg" id="dBg" class="back">Default backgrounds</a>
         </div>
 
         <!--
@@ -89,7 +84,7 @@
             <button type="button" class="submit" style="width:unset;margin:10px;padding:20px; height:unset">Default<br />Timers</button>
         </div>
         -->
-    </div>
+    </main>
 
 
 </div>
@@ -114,7 +109,7 @@
                                    const sets = new Settings(
                         document.querySelector("#settings"),
                         '@Model.DefTZ'
-                   );   
+                   );
                 })
 
                 $(window).resize(() => menuUpdate());

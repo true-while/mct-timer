@@ -1,34 +1,34 @@
 ﻿@model mct_timer.Models.User
 
 @{
-    ViewData["Title"] = "Settings";
+    ViewData["Title"] = "Default backgrounds";
 }
 
 <div id="gbmainbg">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/door.png" title="logout" onclick="javascript:location.href = '/logout'" />
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-        <img class="option" src="~/icons/gear-w.png" title="settings" onclick="javascript:location.href='/sets'" />
-        <img class="option" src="~/icons/info-w.png" title="info" onclick="javascript:location.href='/info'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/logout" title="Sign out"><img class="option" src="~/icons/door.png" alt="Sign out" /></a>
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/sets" title="Settings"><img class="option" src="~/icons/gear-w.png" alt="Settings" /></a>
+        <a href="/info" title="Help"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
     <div id="loc" class="location">
-        <img class="option" src="~/icons/location-w.png" title="image info" />
+        <img class="option" src="~/icons/location-w.png" alt="" />
     </div>
     <div id="location-info">
-        Turkey, Caldam 
+        Turkey, Caldam
     </div>
 
 
-        <div class="form" id="defaultbg">
-            <h1>@ViewData["Title"]</h1>
-            <span class="info">
-            The following backgrounds are included in the default settings. You can hide to be viewed from the timer.
-        </span>
+        <main class="form" id="defaultbg">
+            <h1>Default backgrounds</h1>
+            <p class="info">
+                These backgrounds come with MCT Timer. To stop one from appearing while a timer runs, select <b>Hide</b>.
+            </p>
 
-            <div class="error">@TempData["Error"]</div>
+            <div class="error" role="alert">@TempData["Error"]</div>
             @await Html.PartialAsync("PartialBGList", Model.Backgrounds)
-            
-        </div>
+
+        </main>
 </div>
 
 

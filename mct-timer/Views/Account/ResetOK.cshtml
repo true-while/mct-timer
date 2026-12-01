@@ -1,35 +1,38 @@
 ﻿@model mct_timer.Models.Login
 
 @{
-    ViewData["Title"] = "Password Reset";
+    ViewData["Title"] = "Check your email";
 }
 
 
 <div id="gbmainbg">
-    <div id ="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/info" title="Help"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank"><img class="option" src="~/icons/location-w.png" title="image info" /></a>
+        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank" rel="noopener" title="Image location (opens in a new tab)"><img class="option" src="~/icons/location-w.png" alt="Image location (opens in a new tab)" /></a>
     </div>
     <div id="location-info">
         Italy, Castle della Dragonara
     </div>
 
-    <div class="form" style="width:500px">
-            <h1>@ViewData["Title"]</h1>
-            <span class="info">
-            <p>If you provided the <b>correct email</b> you used for registration, please check your email to receive the link to reset your password.</p>
-            <p>Also check the junk email folder because the reset link can go into it.</p>
-            </span>            
-    </div>
+    <main class="form form-narrow">
+            <h1>Check your email</h1>
+            <div class="info">
+            <p>If an account uses the email address you entered, we've sent it a link to reset your password.</p>
+            <p>If you don't see the email in a few minutes, check your junk email folder.</p>
+            </div>
+            <div class="form-actions">
+                <a href="/" class="back">Back to the start page</a>
+            </div>
+    </main>
 </div>
 
 
 
 @section Scripts
 {
-    <script async defer src="/js/altcha.min.js" type="module"></script>
     <script>
 
 
@@ -47,4 +50,3 @@
 
     </script>
 }
-

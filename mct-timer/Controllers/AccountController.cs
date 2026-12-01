@@ -69,13 +69,13 @@ namespace mct_timer.Controllers
             var validationResult = await _altcha.Validate(login.Altcha);
             if (!validationResult.IsValid)
             {
-                TempData["Error"] = "Please complete captcha.";
+                TempData["Error"] = "Select I'm not a robot.";
                 _logger.TrackEvent($"altcha validation fail from {login.Email}");
                 return View();
             }
             else if (login.Email==null || login.Password == null)
             {
-                TempData["Error"] = "Not empty Password and Email required for login in";
+                TempData["Error"] = "Enter your email address and password.";
                 return View();
                 
             }
@@ -93,7 +93,7 @@ namespace mct_timer.Controllers
             }
             else
             {
-                TempData["Error"] = "Provided credential is incorrect.";
+                TempData["Error"] = "The email address or password is incorrect.";
                 return View();
             }
 
@@ -139,12 +139,12 @@ namespace mct_timer.Controllers
             var validationResult = await _altcha.Validate(user.Altcha);
             if (!validationResult.IsValid)
             {
-                TempData["Error"] = "Please complete captcha.";
+                TempData["Error"] = "Select I'm not a robot.";
 
             }
             else if (string.IsNullOrEmpty(user.Email))
             {
-                TempData["Error"] = "The Email is required.";
+                TempData["Error"] = "Enter your email address.";
             }
             else
             {
@@ -170,7 +170,7 @@ namespace mct_timer.Controllers
                         }
                         else
                         {
-                            TempData["Error"] = "We have difficulties with reset your pwd right now. Please hold you will get Email as soon as issue resolved.";
+                            TempData["Error"] = "We couldn't send the reset email right away. You'll get it as soon as the problem is fixed.";
                         }
 
                         if (theUser.PwdResets == null)
@@ -197,27 +197,27 @@ namespace mct_timer.Controllers
                 return View("ResetPwd", login);
             }else if ( login.Altcha == null)
             {
-                TempData["Error"] = "Please complete captcha.";
+                TempData["Error"] = "Select I'm not a robot.";
                 return View(login);
             }
 
             var validationResult = await _altcha.Validate(login.Altcha);
             if (!validationResult.IsValid )
             {
-                TempData["Error"] = "Please complete captcha.";
+                TempData["Error"] = "Select I'm not a robot.";
 
             }
             else if (string.IsNullOrEmpty(login.Email) || string.IsNullOrEmpty(login.Password) || string.IsNullOrEmpty(login.Password_Conformation))
             {
-                TempData["Error"] = "Please provide valid password.";
+                TempData["Error"] = "Enter a valid password.";
             }
             else if (login.Password_Conformation != login.Password)
             {
-                TempData["Error"] = "Both passwords should be the same.";
+                TempData["Error"] = "The passwords don't match.";
             }
             else if (!mct_timer.Models.Login.IfPasswordStrong(login.Password))
             {
-                TempData["Error"] = "Password must be 6 symbols long and contains capital, small letters and numbers.";
+                TempData["Error"] = "Use at least 6 characters, including an uppercase letter, a lowercase letter and a number.";
             }
             else
             {
@@ -226,11 +226,11 @@ namespace mct_timer.Controllers
 
                 if (user == null)
                 {
-                    TempData["Error"] = "The user not found";
+                    TempData["Error"] = "We couldn't find an account with that email address.";
                 }
                 else if (!user.PwdResets.Contains(login.Tkn))
                 {
-                    TempData["Error"] = "Invalid token";
+                    TempData["Error"] = "This reset link isn't valid or has expired. Request a new one.";
                 }
                 else if (ModelState.IsValid)
                 {
@@ -332,31 +332,31 @@ namespace mct_timer.Controllers
             }
             else if (user.Altcha == null)
             {
-                TempData["Error"] = "Please complete captcha.";
+                TempData["Error"] = "Select I'm not a robot.";
                 return View(user);
             }
 
             var validationResult = await _altcha.Validate(user.Altcha);
             if (!validationResult.IsValid)
             {
-                TempData["Error"] = "Please complete captcha.";
+                TempData["Error"] = "Select I'm not a robot.";
 
             }
             else if (string.IsNullOrEmpty(user.Email) || string.IsNullOrEmpty(user.Password) || string.IsNullOrEmpty(user.Name))
             {
-                TempData["Error"] = "Please provide your email, name and password.";
+                TempData["Error"] = "Enter your name, email address and password.";
             }
             else if (!mct_timer.Models.Login.IsEmail(user.Email))
             {
-                TempData["Error"] = "Password must be 6 symbols long and contains capital, small letters and numbers.";
+                TempData["Error"] = "Use at least 6 characters, including an uppercase letter, a lowercase letter and a number.";
             }
             else if (!mct_timer.Models.Login.IfPasswordStrong(user.Password))
             {
-                TempData["Error"] = "Password must be 6 symbols long and contains capital, small letters and numbers.";
+                TempData["Error"] = "Use at least 6 characters, including an uppercase letter, a lowercase letter and a number.";
             }
             else if (await _ac_context.Users.FirstOrDefaultAsync(x => x.Email == user.Email)!=null)
             {
-                TempData["Error"] = "The user with the same Email already exists. Consider password <a href='../reset'>reset</a>";
+                TempData["Error"] = "An account with this email address already exists. If you forgot your password, <a href='../reset'>reset it</a>.";
             }
             else if (ModelState.IsValid)
             {
@@ -404,4 +404,3 @@ namespace mct_timer.Controllers
        
     }
 }
-

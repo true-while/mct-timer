@@ -1,4 +1,3 @@
-
 #preset-secondbg {
     padding: 7px;
     margin: 30px;
@@ -21,8 +20,16 @@
     .timer-defaults .title {
         font: 600 24px Segoe UI;
         text-align: left;
-        color: darkblue;
+        color: #242424;
         margin-bottom: 7px;
+    }
+
+    .timer-defaults .tz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
     }    .timer-defaults #timezone {
         border-radius: 7px;
         text-align: left;
@@ -89,37 +96,111 @@
     border-radius: 10px;
     background: white;
     width: 410px;
+    max-width: calc(100vw - 60px);
+    box-sizing: border-box;
     border: 3px solid darkgray;
     position: relative
 }
-    .custom-timer .type-icons {
-        width: 40px;
-        padding: 3px;
-        margin:3px;
-        background-color: white;
-        cursor: pointer;
+    /* Break type: a radio group with a visible name under each picture */
+    .custom-timer .break-types {
         border: none;
+        margin: 0 0 10px 0;
+        padding: 0;
     }
+
+        .custom-timer .break-types legend {
+            font: 600 18px Segoe UI;
+            color: #242424;
+            margin-bottom: 4px;
+            float: none;
+            width: auto;
+        }
+
+    .custom-timer .break-type-options {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .custom-timer .type-option {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 72px;
+        padding: 6px;
+        border: 2px solid #d1d1d1;
+        border-radius: 8px;
+        cursor: pointer;
+        font: 600 14px Segoe UI;
+        color: #242424;
+        background: white;
+    }
+
+        .custom-timer .type-option:hover {
+            background: #f5f5f5;
+        }
+
+        .custom-timer .type-option input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .custom-timer .type-option img {
+            width: 36px;
+            height: 36px;
+        }
+
+        /* Selected: thick brand border plus a check mark, so color is not the only cue */
+        .custom-timer .type-option:has(input:checked) {
+            border-color: #0f6cbd;
+            background: #ebf3fc;
+        }
+
+            .custom-timer .type-option:has(input:checked)::after {
+                content: "\2713";
+                position: absolute;
+                top: 2px;
+                right: 6px;
+                color: #0f6cbd;
+                font-weight: 700;
+            }
+
+        .custom-timer .type-option:has(input:focus-visible) {
+            outline: 3px solid #0f6cbd;
+            outline-offset: 2px;
+        }
 
     .custom-timer .adds-group {
         margin-top: 10px;
     }
 
+.custom-timer .adds-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
 .custom-timer .adds-buttons {
-    color: white;
-    margin-right: 5px;
-    background-color: purple;
-    border-radius: 10px;
-    padding-left: 7px;
-    padding-right: 7px;
-    padding-top:5px;
-    padding-bottom:5px;
-    width: 120px;
-    height: 40px;
-    justify-content: center;
-    font: 600 15px Segoe UI;
+    color: #242424;
+    background-color: white;
+    border: 1px solid #8a8a8a;
+    border-radius: 6px;
+    padding: 6px 8px;
+    min-height: 36px;
+    font: 600 14px Segoe UI;
     cursor: pointer;
 }
+
+    .custom-timer .adds-buttons:hover {
+        background-color: #f5f5f5;
+    }
+
+    .custom-timer .adds-buttons:active {
+        background-color: #e0e0e0;
+    }
 
 .custom-timer #ampm {
     padding: 7px 7px 7px 7px;
@@ -134,32 +215,42 @@
 
 
 .custom-timer .timer-go-set {
-    display: inline-flex ;
-    justify-content: left;
-    width:100%
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    width: 100%
 }
 
 .custom-timer .title {
+    display: block;
     font: 600 24px Segoe UI;
     text-align: left;
-    color: darkblue;
+    color: #242424;
     margin-bottom: 7px;
 }
 
 .custom-timer .button {
     color: white;
-    background: green;
-    border-radius: 15px;
-    padding: 5px;
-    margin-left: 5px;
-    width: 50px;
-    height: 50px;
-    display: flex;
+    background: #0f6cbd;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 8px 16px;
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    font-size: 18pt;
-    vertical-align: middle;  
+    font: 600 20px Segoe UI;
     cursor: pointer;
 }
+
+    .custom-timer .button:hover {
+        background: #115ea3;
+    }
+
+    .custom-timer .button:active {
+        background: #0f548c;
+    }
 
 .custom-timer #custom-input {
     padding: 7px 7px 7px 7px;
@@ -173,9 +264,37 @@
 }
 
 
+/* Presets: one labeled row per break type */
+.preset-groups {
+    margin: 16px 7px 7px 7px;
+}
+
+.preset-group {
+    margin-bottom: 12px;
+}
+
+.preset-group-title {
+    display: inline-block;
+    font: 600 18px Segoe UI;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin: 0 0 6px 0;
+}
+
+.preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 .timer-choice {
     color: black;
-    display: inline-block;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     padding: 7px 7px 7px 7px;
     border-radius: 10px;
     background-color: white;
@@ -184,11 +303,21 @@
     text-align: center;
     border: 3px solid darkgray;
     cursor: pointer;
+    font-family: Segoe UI;
 }
+
+    .timer-choice:hover {
+        border-color: #0f6cbd;
+        background-color: #f5f5f5;
+    }
+
+    .timer-choice:active {
+        background-color: #e0e0e0;
+    }
 
 .timer-choice .title {
     font: 600 20px Segoe UI;
-    color: darkblue;
+    color: #242424;
 }
 
 .timer-choice .title img {

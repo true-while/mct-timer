@@ -1,53 +1,50 @@
 ﻿@model mct_timer.Models.Login
 
 @{
-    ViewData["Title"] = "Password Reset";
+    ViewData["Title"] = "Reset your password";
 }
 
 
 <div id="gbmainbg">
-    <div id ="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/info" title="Help"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank"><img class="option" src="~/icons/location-w.png" title="image info" /></a>
+        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank" rel="noopener" title="Image location (opens in a new tab)"><img class="option" src="~/icons/location-w.png" alt="Image location (opens in a new tab)" /></a>
     </div>
     <div id="location-info">
         Italy, Castle della Dragonara
     </div>
 
+    <main>
     <form asp-action="Reset">
-    <div class="form" style="width:500px">
-            <h1>@ViewData["Title"]</h1>
-            <span class="info">
-                You can reset your password by providing your registration email.
-            </span>
-            
-            
-            <div class="error">@TempData["Error"]</div>
+    <div class="form form-narrow">
+            <h1>Reset your password</h1>
+            <p class="info">
+                Enter the email address you used to create your account, and we'll send you a link to reset your password.
+            </p>
+
+            <div class="error" role="alert">@TempData["Error"]</div>
             <div asp-validation-summary="ModelOnly" class="error">
-                
+
             </div>
-            <table cellpadding="5">
-                <tr>
-                    <td align="right"><label asp-for="Email" class="control-label"></label></td>
-                    <td>:</td>
-                    <td><input asp-for="Email" class="form-control-text" /></td>
-                </tr>
-                <tr><td colspan="3"><span asp-validation-for="Email" class="text-danger"></span></td></tr>
-  
-            </table>
+            <div class="field-row">
+                <label asp-for="Email" class="field-label">Email</label>
+                <input asp-for="Email" type="email" autocomplete="email" class="form-control-text" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
 
             <altcha-widget challengeurl="/Account/GetAltcha"></altcha-widget>
-            <br />
 
-            <div class="form-group">
-                <input type="button" value="BACK" class="back" onclick="javascript:location.href = '/'" />
-                <input type="submit" value="Reset" class="submit" />
+            <div class="form-actions">
+                <a href="/" class="back">Back</a>
+                <button type="submit" class="submit">Send reset link</button>
             </div>
 
     </div>
     </form>
+    </main>
 </div>
 
 
@@ -72,4 +69,3 @@
 
     </script>
 }
-

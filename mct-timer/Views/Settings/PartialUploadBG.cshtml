@@ -1,87 +1,83 @@
 ﻿@model mct_timer.Models.Background
 
-<div id="optChoise">
-    <table>
-        <tr>
-            <td>
-                <div class="submit" id="toUpload" style="cursor:pointer;padding:10px">
-                    <div><img src="~/icons/upload.png" style="width:50px" /></div>
-                    <div>Upload</div>
-                </div>
-            </td>            <td>
-                <div class="submit" id="toGenerate" style="cursor:pointer;">
-                    <div><img src="~/icons/ai.png" style="width:50px" /></div>
-                    <div>AI Generate</div>
-                </div>
-       
-            </td>
-        </tr>
-    </table>
+@{
+    var quota = ViewData["UplodaQuote"] as Dictionary<PresetType, int>;
+}
+
+<div id="optChoise" class="form-actions">
+    <button type="button" class="submit bg-choice" id="toUpload">
+        <img src="~/icons/upload.png" style="width:40px" alt="" />
+        <span>Upload</span>
+    </button>
+    <button type="button" class="submit bg-choice" id="toGenerate">
+        <img src="~/icons/ai.png" style="width:40px" alt="" />
+        <span>Generate with AI</span>
+    </button>
 </div>
 
 <div id="optUpload" style="display:none">
+    <!-- Step 1 sends only the file. The break type and description are copied into the
+         hidden form below and saved after the file upload succeeds. -->
     <form id="uploadForm" method="post" action="~/settings/UploadPhysical"
           enctype="multipart/form-data"
           onsubmit="javascript:AJAXSubmit(this);return false">
 
-        <div calss="info">
-            <b>
-                Upload your new background.
-            </b>
+        <h2 class="field-label">Upload a background</h2>
+
+        <div class="field-row">
+            <label for="file" class="field-label">Image file</label>
+            <input id="file" type="file" name="file" accept="image/jpeg,image/png" class="form-control-text" aria-describedby="file-hint" />
+            <span id="file-hint" class="field-hint">JPEG or PNG, up to 3.5 MB.</span>
         </div>
-        <div calss="info">JPEG and PNG files accepted with size limit 3.5 MB</div>
+
+        <div class="field-row">
+            <label for="uplBgType" class="field-label">Break type</label>
+            <select id="uplBgType" style="padding:1px;font-size:13pt">
+                @foreach (PresetType val in Enum.GetValues(typeof(PresetType)))
+                {
+                    if (quota != null && (!quota.ContainsKey(val) || (quota.ContainsKey(val) && quota[val] < 5)))
+                    {
+                        <option value="@val">@val</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="field-row">
+            <label for="uplDesc" class="field-label">Describe your image (required)</label>
+            <textarea id="uplDesc" style="width:100%" rows="2" class="form-control-text" aria-required="true" aria-describedby="uplDesc-hint"></textarea>
+            <span id="uplDesc-hint" class="field-hint">For example, "Sunrise over a quiet beach."</span>
+        </div>
+
+        <div id="progress" class="the-progress" style="visibility:hidden">
+            <progress max="100" value="100" aria-label="Uploading">
+            </progress>
+        </div>
         <div>
-            <div id="upload">
-                <input id="file" type="file" name="file" class="form-control-text" />
-                <input value="Upload" id="btnUpload" type="submit" class="submit" />
-                <input type="button" value="Cancel" class="back" />
-            </div>
-            <div id="progress" class="the-progress" style="visibility:hidden">
-                <progress max="100" value="100">
-                </progress>
-            </div>
-            <div>
-                <output class="error" form="uploadForm" id="result" name="result"></output>                
-            </div>
+            <output class="error" form="uploadForm" id="result" name="result"></output>
+        </div>
+
+        <div class="form-actions" id="upload">
+            <button id="btnUpload" type="submit" class="submit">Upload</button>
+            <button type="button" class="back">Cancel</button>
         </div>
     </form>
 </div>
 
-<div id="optSubmit" style="display:none">
+<div id="optSubmit" style="display:none" aria-hidden="true">
+    <!-- Saves the uploaded file's details. Filled in and submitted by script; never shown. -->
     <form asp-action="UploadBG">
-        <table cellpadding="5" style="max-width:775px;">
-                <tr>
-                    <td valign="top" >
-                    <div class="control-label-nowrap"><span class="required">*</span>Tell us more about your image you uploading:</div>
-                    </td>
-                <td valign="top" align="right" style="width:100%;">
-                            <label class="control-label">Break Type:</label>                            <select id="BgType" name="BgType" style="padding:1px;margin:10px;font-size:13pt">
-                                @foreach (PresetType val in Enum.GetValues(typeof(PresetType)))
-                                {
-                                    var dic = ViewData["UplodaQuote"] as Dictionary<PresetType, int>;
-
-                                    if (dic != null && (!dic.ContainsKey(val) || (dic.ContainsKey(val) && dic[val] < 5)))
-                                    {
-                                        <option value="@val">@val</option>
-                                    }
-                                }
-                            </select>
-                    </td>
-                </tr>
-            <tr>
-                <td colspan="2">
-                    <textarea id="uplInfo" style="width:100%" rows="2" type="text" asp-for="Info" class="form-control-text"></textarea>
-                    <span asp-validation-for="Info" class="text-danger"></span>
-                </td>
-            </tr>
-                <tr><td colspan="2">
-                <input style="width:180px"
-                           type="button" value="Create" class="submit" onclick="submitForm(this.form,document.getElementById('uplInfo'))" />
-                    <input style="width:180px"
-                           type="button" value="Cancel" class="back" />
-                </td>
-                </tr>
-            </table>
+        <select id="BgType" name="BgType" tabindex="-1">
+            @foreach (PresetType val in Enum.GetValues(typeof(PresetType)))
+            {
+                if (quota != null && (!quota.ContainsKey(val) || (quota.ContainsKey(val) && quota[val] < 5)))
+                {
+                    <option value="@val">@val</option>
+                }
+            }
+        </select>
+        <textarea id="uplInfo" rows="2" asp-for="Info" tabindex="-1"></textarea>
+        <span asp-validation-for="Info" class="text-danger"></span>
     </form>
 </div>
 
@@ -94,71 +90,55 @@
 
     @if (!canGenerateAICheck && !string.IsNullOrEmpty(aiAvailableInTime))
     {
-        <div style="text-align: center; padding: 30px; background-color: #f9f9f9; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
-            <div style="font-size: 18px; font-weight: bold; color: #d9534f; margin-bottom: 10px;">
-                AI Generation Limit Reached
+        <div role="status" style="text-align: center; padding: 30px; background-color: #f9f9f9; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+            <h2 style="font-size: 18px; font-weight: bold; color: #b10e1c; margin-bottom: 10px;">
+                AI generation limit reached
+            </h2>
+            <div style="font-size: 16px; color: #424242; margin-bottom: 15px;">
+                You've used all your AI attempts for the next 24 hours.
             </div>
-            <div style="font-size: 16px; color: #666; margin-bottom: 15px;">
-                You've used all your AI generation attempts for the next 24 hours.
+            <div style="font-size: 20px; font-weight: bold; color: #0f548c; padding: 10px; background-color: #ebf3fc; border-radius: 5px;">
+                Try again in <strong>@aiAvailableInTime</strong>
             </div>
-            <div style="font-size: 20px; font-weight: bold; color: #0275d8; padding: 10px; background-color: #e7f3ff; border-radius: 5px;">
-                Get back in <strong>@aiAvailableInTime</strong>
+            <div class="form-actions" style="justify-content:center">
+                <button type="button" class="back">Cancel</button>
             </div>
         </div>
     }
     else if (canGenerateAICheck)
     {
         <form asp-action="GenerateBG">
-            <div calss="info">
-                <i>
-                    You have @attemptsCount attempts to generate AI background in next 24 hours.
-                </i>
+            <h2 class="field-label">Generate with AI</h2>
+            <p class="info">
+                Attempts left in the next 24 hours: @attemptsCount
+            </p>
+
+            <div class="field-row">
+                <label for="genBgType" class="field-label">Break type</label>
+                <select id="genBgType" name="BgType" style="padding:1px;font-size:13pt">
+                    @foreach (PresetType val in Enum.GetValues(typeof(PresetType)))
+                    {
+                        if (quota != null && (!quota.ContainsKey(val) || (quota.ContainsKey(val) && quota[val] < 5)))
+                        {
+                            <option value="@val">@val</option>
+                        }
+                    }
+                </select>
             </div>
 
-            <table cellpadding="5" style="max-width:775px;">
-                <tr>
-                    <td valign="top"> 
-                        <div class="control-label-nowrap"><span class="required">*</span>Explain to AI what to generate (prompt):</div>
-                    </td>
-                    <td valign="top"  align="right" style="width:100%;">
-                        <label class="control-label">Break Type:</label>                        <select id="BgType" name="BgType" style="padding:1px;margin:10px;font-size:13pt">
-                            @foreach (PresetType val in Enum.GetValues(typeof(PresetType)))
-                            {
-                                var dic = ViewData["UplodaQuote"] as Dictionary<PresetType, int>;
+            <div class="field-row">
+                <label for="genInfo" class="field-label">Describe the image to generate (required)</label>
+                <textarea id="genInfo" style="width:100%" rows="2" asp-for="Info" class="form-control-text" aria-required="true" placeholder="For example, a calm beach at sunrise" aria-describedby="genValidationMessage" oninput="updatePromptValidation()"></textarea>
+                <span asp-validation-for="Info" class="text-danger"></span>
+                <div id="genValidationMessage" aria-live="polite" style="color: #424242; font-size: 14px; margin-top: 5px;"></div>
+            </div>
 
-                                if (dic != null && (!dic.ContainsKey(val) || (dic.ContainsKey(val) && dic[val] < 5)))
-                                {
-                                    <option value="@val">@val</option>
-                                }
-                            }
-                        </select>
-                    </td>
-                </tr>            
-                <tr>
-                    <td colspan="2">
-                        <textarea id="genInfo" style="width:100%" rows="2" type="text" asp-for="Info" class="form-control-text" placeholder="Describe what AI should generate..." oninput="updatePromptValidation()"></textarea>
-                        <span asp-validation-for="Info" class="text-danger"></span>
-                        <div id="genValidationMessage" style="color: #666; font-size: 12px; margin-top: 5px;"></div>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-                        <altcha-widget challengeurl="/Account/GetAltcha"></altcha-widget>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-                        <input id="create" style="width:180px"
-                               type="button" value="Generate" class="submit" onclick="submitGenerateForm(this.form,document.getElementById('genInfo'))" />
-                         <input style="width:180px"
-                               type="button" value="Cancel" class="back" />
-                           </td>
-                </tr>
-            </table>
+            <altcha-widget challengeurl="/Account/GetAltcha"></altcha-widget>
+
+            <div class="form-actions">
+                <button id="create" type="button" class="submit" onclick="submitGenerateForm(this.form,document.getElementById('genInfo'))">Generate</button>
+                <button type="button" class="back">Cancel</button>
+            </div>
         </form>
     }
 </div>
-
-
-
-

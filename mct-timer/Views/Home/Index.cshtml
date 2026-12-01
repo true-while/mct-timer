@@ -1,19 +1,20 @@
 ﻿@model mct_timer.Models.Personalization
 
 @{
-    ViewData["Title"] = "Set your timer";
+    ViewData["Title"] = "Set up a timer";
+    var isSignedIn = Context.Request.Cookies.ContainsKey("jwt");
+    var settingsLabel = isSignedIn ? "Settings" : "Sign in to customize";
 }
 
 <div id="gbmainbg" style="overflow: auto">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-        <img class="option" src="~/icons/gear-w.png" title="settings" onclick="javascript:location.href='/sets'" />
-        <img class="option" src="~/icons/info-w.png" title="info" onclick="javascript:location.href='/info'" />
-        <div class="project-name">aka.ms/timer</div>
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/sets" title="@settingsLabel"><img class="option" src="~/icons/gear-w.png" alt="@settingsLabel" /></a>
+        <a href="/info" title="Help"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/hbQkUNNToMNu8HFx9" target="_blank">
-            <img class="option" src="~/icons/location-w.png" title="image info" />
+        <a href="https://maps.app.goo.gl/hbQkUNNToMNu8HFx9" target="_blank" rel="noopener" title="Image location (opens in a new tab)">
+            <img class="option" src="~/icons/location-w.png" alt="Image location (opens in a new tab)" />
         </a>
     </div>
 
@@ -21,94 +22,105 @@
         Turkey, Kekova
     </div>
 
-    <div id="preset-secondbg">
+    <main id="preset-secondbg">
+        <h1 class="visually-hidden">Set up a timer</h1>
 
         <div id="timer-go">
 
-    
-        <div class="timer-defaults">
-                <table  cellpadding="0" cellspacing="0" style="width:100%">
-                    <tr>
-                        <td class="title" style="flex-wrap:nowrap">time zone</td>
-                        <td align="right"><img id="def-tz" src="~/icons/def-tz.png" height="20px" style="cursor:pointer" title="current location" /></td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">
-                            <select id="timezone">
-                            </select>
-                        </td>
-                    </tr>
-                </table>
-        </div>
-     
+            <div class="timer-defaults">
+                <div class="tz-header">
+                    <label id="timezone-label" for="timezone" class="title">Time zone</label>
+                    <button type="button" id="def-tz" class="link-button">
+                        <img src="~/icons/def-tz.png" alt="" />Use my time zone
+                    </button>
+                </div>
+                <select id="timezone">
+                </select>
+            </div>
 
+            <div id="timer-set-go">
+                <div class="custom-timer">
+                    <fieldset class="break-types">
+                        <legend>Break type</legend>
+                        <div class="break-type-options">
+                            <label class="type-option">
+                                <input type="radio" name="breaktype" value="coffee" />
+                                <img src="~/icons/coffee-b.png" alt="" />
+                                <span>Coffee</span>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="breaktype" value="lunch" />
+                                <img src="~/icons/lunch-b.png" alt="" />
+                                <span>Lunch</span>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="breaktype" value="lab" />
+                                <img src="~/icons/lab-b.png" alt="" />
+                                <span>Lab</span>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="breaktype" value="wait" checked />
+                                <img src="~/icons/wait-b.png" alt="" />
+                                <span>Wait</span>
+                            </label>
+                        </div>
+                    </fieldset>
 
-        <div id="timer-set-go">
-            <div class="custom-timer" >
-                    <table cellpadding="5" cellspacing="0" width="100%"><tr>
-                        <td class="title" style="padding:0px">start timer:</td>
-                            <td style="width:100%; display: flex; justify-content: flex-end;">
-                                <img class="type-icons" src="~/icons/coffee-b.png"  tp="coffee"/>
-                                <img class="type-icons" src="~/icons/lunch-b.png" tp="lunch"/>                                
-                                <img class="type-icons" src="~/icons/lab-b.png" tp="lab" />
-                                <img class="type-icons" id="def-type-icons" src="~/icons/wait-b.png" tp="wait" />
-                            </td>
-                        </tr>
-                    </table>
-                <div class="timer-go-set">
-                    <span>
-                            <input id="brtype" type="hidden" value="wait" />
+                    <label for="custom-input" class="title">Timer ends at</label>
+                    <div class="timer-go-set">
+                        <input id="brtype" type="hidden" value="wait" />
                         <input id="datevalue" type="hidden" value="" />
-                        <input id="custom-input" type="text" value="" />
-                    </span>
-                    <span>
+                        <input id="custom-input" type="text" value="" inputmode="numeric" autocomplete="off"
+                               aria-describedby="time-hint time-error" />
+                        <label for="ampm" class="visually-hidden">AM or PM</label>
                         <select id="ampm">
                             <option value="AM">AM</option>
                             <option value="PM">PM</option>
                         </select>
-                    </span>
 
-                        <span class="button" id="go" style="width:200px"><b>START</b></span>
-                </div>
-                <div class="adds-group">
-                    <span class="adds-buttons" id="tophour">top hour</span>
-                        <span class="adds-buttons" id="plus1">+1 min</span>
-                    <span class="adds-buttons" id="minus1">-1 min</span>
-                        <span class="adds-buttons" id="plus5">+5 min</span>
-                        <span class="adds-buttons" id="plus10">+10 min</span>
+                        <button type="button" class="button" id="go">Start timer</button>
+                    </div>
+                    <span id="time-hint" class="field-hint">Use hh:mm format, such as 10:30.</span>
+                    <span id="time-error" class="field-error" role="alert"></span>
+
+                    <div class="adds-group" role="group" aria-label="Adjust the end time">
+                        <button type="button" class="adds-buttons" id="tophour" title="Set the end time to the start of the next hour">Next hour</button>
+                        <button type="button" class="adds-buttons" id="plus1" title="Add 1 minute">+1 min</button>
+                        <button type="button" class="adds-buttons" id="minus1" title="Subtract 1 minute">&minus;1 min</button>
+                        <button type="button" class="adds-buttons" id="plus5" title="Add 5 minutes">+5 min</button>
+                        <button type="button" class="adds-buttons" id="plus10" title="Add 10 minutes">+10 min</button>
+                    </div>
                 </div>
             </div>
         </div>
-        </div>
 
-        <table cellpadding="7">
+        <section class="preset-groups" aria-labelledby="presets-heading">
+            <h2 id="presets-heading" class="visually-hidden">Presets</h2>
             @foreach (var grp in Model.Groups)
             {
-                <tr>
-                    @foreach (var item in grp.Items)
-                    {
-
-                        <td>
-                            <div class="timer-choice" onclick="timer.startDefaultTimer(@item.Length, '@item.Type.ToString()')">
-                            <div class="numbers">
-                                @item.Length min
-                            </div>
-                            <div class="title">
-                                <img src="/icons/@item.Type.ToString()-b.png" />
-                            </div>
-                        </div>
-                        </td>                        
-                    }
-                </tr>
+                var typeName = grp.Items.First().Type.ToString();
+                <div class="preset-group" role="group" aria-labelledby="preset-@typeName">
+                    <h3 id="preset-@typeName" class="preset-group-title">@typeName</h3>
+                    <div class="preset-row">
+                        @foreach (var item in grp.Items)
+                        {
+                            <button type="button" class="timer-choice" onclick="timer.startDefaultTimer(@item.Length, '@item.Type.ToString()')">
+                                <span class="visually-hidden">Start </span>
+                                <span class="numbers">@item.Length min</span>
+                                <span class="visually-hidden"> @typeName timer</span>
+                                <span class="title"><img src="/icons/@item.Type.ToString().ToLowerInvariant()-b.png" alt="" /></span>
+                            </button>
+                        }
+                    </div>
+                </div>
             }
-        </table>        
+        </section>
+    </main>
 </div>
 
 
 @section Scripts
 {
-    <script type="text/javascript" src="~/js/preset.js" asp-append-version="true"></script>
-
     <script>
         let timer; // Declare timer at global scope
 

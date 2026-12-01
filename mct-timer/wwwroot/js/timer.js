@@ -16,8 +16,17 @@
             am: resumeroot.querySelector("#am"), 
             timeisup: timerroot.querySelector("#time-is-up"),
             intro: timerroot.querySelector("#intro-music"),
-            alert: timerroot.querySelector("#alert")
+            alert: timerroot.querySelector("#alert"),
+            alertIcon: timerroot.querySelector("#alert-icon"),
+            newTimer: timerroot.querySelector("#new-timer"),
+            endMessage: timerroot.querySelector("#timer-end-message"),
+            title: document.querySelector("#timer-title"),
+            status: document.querySelector("#timer-status")
         };
+
+        this.announcedStart = false;
+        this.announcedOneMinute = false;
+        this.isFinished = false;
 
         this.alert = false;
         this.ampm = true;
@@ -35,11 +44,17 @@
                 //off alert
                 this.el.timeisup.pause();
                 this.el.intro.currentTime = 0   
-                this.el.alert.src = "/icons/bells-off.png"
+                this.el.alertIcon.src = "/icons/bells-off.png"
+                this.el.alert.setAttribute("aria-pressed", "false");
+                this.el.alert.title = "Alarm (off)";
+                this.announce("Alarm off.");
             } else {
                 //on alert
                 this.alert = true;
-                this.el.alert.src = "/icons/bells-on.png"
+                this.el.alertIcon.src = "/icons/bells-on.png"
+                this.el.alert.setAttribute("aria-pressed", "true");
+                this.el.alert.title = "Alarm (on)";
+                this.announce("Alarm on. It plays just before the timer ends.");
             }
         });
 
@@ -56,6 +71,10 @@
 
             this.originalEnd = moment.tz(this.timezoneName).add(this.originalSeconds, 'seconds');
 
+            this.clearEndState();
+            this.announcedStart = false;
+            this.announcedOneMinute = false;
+
             this.updateInterfaceTime();
 
             this.start();
@@ -66,13 +85,46 @@
             if (this.el.intro.currentTime === 0) {
                 this.el.intro.loop = true;
                 this.el.intro.play();                
+                this.setMusicLabel("Stop music");
             } else {
                 this.el.intro.pause();
                 this.el.intro.currentTime = 0
+                this.setMusicLabel("Play music");
             }
                 
 
         });
+    }
+
+    //send a short message to screen readers through the status region
+    announce(message) {
+        if (this.el.status) {
+            this.el.status.textContent = message;
+        }
+    }
+
+    setMusicLabel(label) {
+        this.el.music.setAttribute("aria-label", label);
+        this.el.music.title = label;
+    }
+
+    //show the finished state once: text, not only red digits, says the time is up
+    showEndState() {
+        if (this.isFinished) return;
+        this.isFinished = true;
+        if (this.el.title) this.el.title.textContent = "Time's up";
+        if (this.el.endMessage) this.el.endMessage.hidden = false;
+        if (this.el.newTimer) this.el.newTimer.hidden = false;
+        this.setMusicLabel("Play music");
+        document.title = "Time's up - MCT Timer";
+        this.announce("Time's up. Class is resuming.");
+    }
+
+    clearEndState() {
+        this.isFinished = false;
+        if (this.el.title) this.el.title.textContent = "Time remaining";
+        if (this.el.endMessage) this.el.endMessage.hidden = true;
+        if (this.el.newTimer) this.el.newTimer.hidden = true;
     }
 
     //update numbers and colors.
@@ -91,6 +143,7 @@
         if (this.remainingSeconds <= 0) {
             this.el.timepart1.textContent = "00";
             this.el.timepart2.textContent = "00";
+            this.showEndState();
         } else if (hours === 0) {
             this.el.timepart1.textContent = minutes.toString().padStart(2, "0");
             this.el.timepart2.textContent = seconds.toString().padStart(2, "0");
@@ -122,6 +175,21 @@
 
         this.el.zone.textContent = this.timezoneAbr;
         this.el.zoneFull.textContent = this.timezoneName;
+
+        if (this.remainingSeconds > 0) {
+            // Show the countdown in the browser tab, for example "12:34 left - MCT Timer".
+            document.title = this.el.timepart1.textContent + ":" + this.el.timepart2.textContent + " left - MCT Timer";
+
+            if (!this.announcedStart) {
+                this.announcedStart = true;
+                this.announcedOneMinute = this.remainingSeconds <= 60;
+                const totalMinutes = Math.ceil(this.remainingSeconds / 60);
+                this.announce("Timer started. " + totalMinutes + (totalMinutes === 1 ? " minute" : " minutes") + " left.");
+            } else if (!this.announcedOneMinute && this.remainingSeconds <= 60) {
+                this.announcedOneMinute = true;
+                this.announce("1 minute left.");
+            }
+        }
     }
 
 
@@ -147,7 +215,3 @@
         this.interval = null;
     }
 }
-
-
-
-

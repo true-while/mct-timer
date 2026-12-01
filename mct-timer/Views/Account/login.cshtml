@@ -1,64 +1,60 @@
 ﻿@model mct_timer.Models.Login
 
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "Sign in";
 }
 
 
 <div id="gbmainbg">
-    <div id ="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/info" title="Help"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank"><img class="option" src="~/icons/location-w.png" title="image info" /></a>
+        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank" rel="noopener" title="Image location (opens in a new tab)"><img class="option" src="~/icons/location-w.png" alt="Image location (opens in a new tab)" /></a>
     </div>
     <div id="location-info">
         Italy, Castle della Dragonara
     </div>
 
+    <main>
     <form asp-action="login">
-    <div class="form" style="width:500px">
-            <h1>@ViewData["Title"]</h1>
-            <span class="info">
-                To upload your backgrounds please <a asp-controller="Account"
-                                                          asp-action="Create">create your account</a> or login with existed account.
-            </span>
-            
-            
-            <div class="error">@TempData["Error"]</div>
+    <div class="form form-narrow">
+            <h1>Sign in</h1>
+            <p class="info">
+                Sign in to upload your own backgrounds. Don't have an account? <a asp-controller="Account" asp-action="Create">Create one</a>.
+            </p>
+
+            <div class="error" role="alert">@TempData["Error"]</div>
             @if (TempData.ContainsKey("Error"))
             {
-                <div class="error"><a href="~/Reset">You can reset your password</a></div>
+                <div class="error">Forgot your password? <a href="~/Reset">Reset it</a>.</div>
             }
             <div asp-validation-summary="ModelOnly" class="error">
-                
-            </div>
-            <table cellpadding="5">
-                <tr>
-                    <td align="right"><label asp-for="Email" class="control-label"></label></td>
-                    <td>:</td>
-                    <td><input asp-for="Email" class="form-control-text" /></td>
-                </tr>
-                <tr><td colspan="3"><span asp-validation-for="Email" class="text-danger"></span></td></tr>
-                <tr>
-                    <td align="right"><label asp-for="Password" class="control-label"></label></td>
-                    <td>:</td>
-                    <td><input type="password" asp-for="Password" class="form-control-text" /></td>
-                </tr>
-                <tr><td colspan="3"><span asp-validation-for="Password" class="text-danger"></span></td></tr>
 
-            </table>
+            </div>
+
+            <div class="field-row">
+                <label asp-for="Email" class="field-label">Email</label>
+                <input asp-for="Email" type="email" autocomplete="email" class="form-control-text" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="field-row">
+                <label asp-for="Password" class="field-label">Password</label>
+                <input type="password" asp-for="Password" autocomplete="current-password" class="form-control-text" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
 
             <altcha-widget challengeurl="/Account/GetAltcha"></altcha-widget>
-            <br />
 
-            <div class="form-group">
-                <input type="button" value="BACK" class="back" onclick="javascript:location.href = '/'" />
-                <input type="submit" value="LOGIN" class="submit" />
+            <div class="form-actions">
+                <a href="/" class="back">Back</a>
+                <button type="submit" class="submit">Sign in</button>
             </div>
 
     </div>
     </form>
+    </main>
 </div>
 
 
@@ -83,4 +79,3 @@
 
     </script>
 }
-

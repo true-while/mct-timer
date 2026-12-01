@@ -52,11 +52,12 @@
 .bg-item {
     color: black;
     display: inline-block;
-    padding: 3px;
+    vertical-align: top;
+    padding: 6px;
     border-radius: 10px;
     background-color: whitesmoke;
     min-width: 150px;
-    height: 150px;
+    min-height: 150px;
     text-align: center;
     border: 3px solid darkgray;
     margin:5px;
@@ -78,3 +79,52 @@
             width: 100px;
             height: 100px;
         }
+
+
+/* Background thumbnails open a preview; they are buttons so keyboard users can open them too */
+.bg-item .bg-preview {
+    padding: 0;
+    border: none;
+    background: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.bg-item .bg-review {
+    cursor: pointer;
+    border-radius: 10px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.bg-item .bg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+/* Hidden backgrounds are dimmed and labeled, so the state is not shown by opacity alone */
+.bg-item.is-hidden .bg-preview {
+    opacity: 0.45;
+}
+
+.bg-item .bg-state {
+    font: 600 14px Segoe UI;
+    color: #424242;
+}
+
+.bglist-group {
+    margin-top: 16px;
+}
+
+.bg-choice {
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 20px;
+}

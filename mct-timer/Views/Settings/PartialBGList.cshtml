@@ -1,12 +1,13 @@
 ﻿@model IEnumerable<mct_timer.Models.Background>
 
-    <table id="bgList">
+    <div id="bgList">
             @foreach (PresetType tp in Enum.GetValues(typeof(PresetType))) {
             var items = Model.Where(x => x.BgType == (PresetType)tp);
                 @if (items.Count()>0)   {
-            
-                <tr><td><div class="info">Backgrounds for <b>@tp.ToString()</b> timer:</div></td></tr>
-                <tr><td>
+
+                <section class="bglist-group" aria-labelledby="bglist-@tp">
+                    <h2 id="bglist-@tp" class="field-label">@tp.ToString()</h2>
+                    <div>
                         @foreach (var item in items )
                         {
                             if (item.Locked)
@@ -15,7 +16,8 @@
                                 @await Html.PartialAsync("BG-Custom", item)
 
                         }
-                </td></tr>
-                } 
+                    </div>
+                </section>
+                }
             }
-    </table>
+    </div>

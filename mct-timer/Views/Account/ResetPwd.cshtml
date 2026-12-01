@@ -7,51 +7,50 @@
 
 
 <div id="gbmainbg">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/info" title="Help"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank"><img class="option" src="~/icons/location-w.png" title="image info" /></a>
+        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank" rel="noopener" title="Image location (opens in a new tab)"><img class="option" src="~/icons/location-w.png" alt="Image location (opens in a new tab)" /></a>
     </div>
     <div id="location-info">
         Italy, Castle della Dragonara
     </div>
 
+    <main>
     <form id="ResetPwd" asp-action="ResetPwd">
-         <div class="form" style="width:500px">
-            <h1>@ViewData["Title"]</h1>
-            <span class="info">
-                To <b>reset</b> your password please provide your new password and confirm it again.
-            </span>            
-            
-            <div id="error" class="error">@TempData["Error"]</div>
+         <div class="form form-narrow">
+            <h1>Reset your password</h1>
+            <p class="info">
+                Enter a new password, and then enter it again to confirm it.
+            </p>
+
+            <div id="error" class="error" role="alert">@TempData["Error"]</div>
             <div asp-validation-summary="ModelOnly" class="error"></div>
 
-
-            <table cellpadding="5">
-                <tr>
-                    <td align="right"><label asp-for="Password" class="control-label"></label></td>
-                    <td>:</td>
-                    <td><input id="p1" type="password" asp-for="Password" class="form-control-text" /></td>
-                </tr>
-                <tr><td colspan="3"><span asp-validation-for="Password" class="text-danger"></span></td></tr>
-                <tr>
-                    <td align="right"><label asp-for="Password_Conformation" class="control-label"></label></td>
-                    <td>:</td>
-                    <td><input id="p2" type="password" asp-for="Password_Conformation" class="form-control-text" /></td>
-                </tr>
-                <tr><td colspan="3"><span asp-validation-for="Password_Conformation" class="text-danger"></span></td></tr>
-
-            </table>
+            <div class="field-row">
+                <label asp-for="Password" class="field-label">New password</label>
+                <input id="p1" type="password" asp-for="Password" autocomplete="new-password" class="form-control-text" aria-describedby="password-hint" />
+                <span id="password-hint" class="field-hint">Use at least 6 characters, including an uppercase letter, a lowercase letter and a number.</span>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="field-row">
+                <label asp-for="Password_Conformation" class="field-label">Confirm password</label>
+                <input id="p2" type="password" asp-for="Password_Conformation" autocomplete="new-password" class="form-control-text" />
+                <span asp-validation-for="Password_Conformation" class="text-danger"></span>
+            </div>
             <input asp-for="Email" type="hidden" />
             <input asp-for="Tkn" type="hidden" />
 
             <altcha-widget challengeurl="/Account/GetAltcha"></altcha-widget>
-            <br />
-            <div class="form-group">               
-                <input type="button" value="Reset" class="submit" onclick="javascript:checkpasswords(document.querySelector('#ResetPwd'))" />
+
+            <div class="form-actions">
+                <button type="button" class="submit" onclick="javascript:checkpasswords(document.querySelector('#ResetPwd'))">Reset password</button>
             </div>
+         </div>
     </form>
+    </main>
 </div>
 
 
@@ -75,29 +74,33 @@
         $(window).resize(() => menuUpdate());
 
 
+     function showError(message, fieldId) {
+            document.querySelector("#error").innerText = message;
+            if (fieldId) document.getElementById(fieldId).focus();
+        }
+
      function checkpasswords(formObj) {
             var p1 = document.querySelector("#p1").value;
             var p2 = document.querySelector("#p2").value;
 
-            if (!document.querySelector("#altcha_checkbox").checked) {
-                document.querySelector("#error").innerText = "Please complete captcha.";
+            if (!checkpass(p1, document.querySelector("#error"))) {
+                showError("Use at least 6 characters, including an uppercase letter, a lowercase letter and a number.", "p1");
                 return;
             }
 
             if (p1 != p2) {
-                document.querySelector("#error").innerText = "Both passwords should be the same.";
+                showError("The passwords don't match.", "p2");
                 return;
             }
 
-            if (checkpass(p1, document.querySelector("#error"))) {
-                formObj.submit();
+            if (!document.querySelector("#altcha_checkbox").checked) {
+                showError("Select I'm not a robot.");
+                return;
             }
-            else {
-                document.querySelector("#error").innerText = "Password must be 6 symbols long and contains capital, small letters and numbers.";
-            }
-            return;
+
+            formObj.submit();
         }
 
-  
+
     </script>
 }

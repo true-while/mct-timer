@@ -10,11 +10,11 @@
         },
         {
             valid: false,
-            message: 'please provide valid time in format {hours:minutes}',
+            message: 'Enter a time in hh:mm format, such as 10:30.',
         },
         {
             valid: false,
-            message: 'please provide a time in the future',
+            message: 'Enter a time later than the current time.',
         }
     ];
 
@@ -37,20 +37,28 @@
             datevalue: root.querySelector("#datevalue"),
             brtype: root.querySelector("#brtype"),
             deftz: root.querySelector("#def-tz"),
-            btypes: root.querySelectorAll('.type-icons'),
-            defbtype: root.querySelector('#def-type-icons') 
+            btypes: root.querySelectorAll('input[name="breaktype"]'),
+            error: root.querySelector("#time-error")
         };
 
+        // Break type is a native radio group: arrow keys, Tab and screen readers work without extra code.
+        this.el.btypes.forEach(radio => {
+            if (radio.checked) {
+                this.el.brtype.value = radio.value; //default selection
+            }
+            radio.addEventListener("change", () => {
+                if (radio.checked) {
+                    this.el.brtype.value = radio.value;
+                }
+            });
+        });
 
-        this.el.defbtype.style.border = '3px solid black'; //default selection
-        this.el.brtype.value = 'wait';//default selection
-
-        this.el.btypes.forEach(btn => {
-            btn.addEventListener("click",
-                function () {
-                    btn.parentElement.querySelectorAll('.type-icons').forEach(otherbtn => { otherbtn.style.border = 'none'; });
-                    btn.style.border = '3px solid black';
-                    document.querySelector("#brtype").value = btn.getAttribute('tp');                });
+        // Pressing Enter in the time box starts the timer, like selecting Start timer.
+        this.el.input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                this.el.go.click();
+            }
         });
 
         this.el.deftz.addEventListener("click", () => {
@@ -63,7 +71,11 @@
         $(this.el.timezone).select2({
             width: '100%',
             allowClear: false,
-            placeholder: 'Search timezone...',
+            placeholder: 'Search time zones',
+            language: {
+                noResults: function () { return 'No time zones match your search'; },
+                searching: function () { return 'Searching'; }
+            },
             matcher: function (params, data) {
                 // If there are no search terms, return all of the data
                 if ($.trim(params.term) === '') {
@@ -101,7 +113,13 @@
                     return modifiedData;
                 }                // Return null if the term does not match
                 return null;
-            }        });        // Handle Select2 change event to recalculate timer when timezone changes
+            }        });
+
+        // Select2 replaces the native select, so point its accessible name at the visible "Time zone" label.
+        $(this.el.timezone).next('.select2').find('.select2-selection')
+            .attr('aria-labelledby', 'timezone-label select2-timezone-container');
+
+        // Handle Select2 change event to recalculate timer when timezone changes
         $(this.el.timezone).on('select2:select', (e) => {
             this.updateTimerForTimezoneChange(this.el.timezone.value);
         });
@@ -138,7 +156,8 @@
                 if (!name) name = k;
                 var tz = name.split('|')[0];
                 var utc = moment.tz(tz).format('Z');
-                return { offset: utc, text: utc + " | " + tz, value: tz, order: parseFloat(utc.replace(':', '.')) };
+                // Shown as "(UTC-06:00) America/Chicago"; underscores become spaces so "New York" reads naturally.
+                return { offset: utc, text: "(UTC" + utc + ") " + tz.replaceAll('_', ' '), value: tz, order: parseFloat(utc.replace(':', '.')) };
             })
                 .sort(function (a, b) {
                     return a.order - b.order;
@@ -183,6 +202,10 @@
         });
 
         this.el.tophour.addEventListener("click", () => {
+            if (!this.getTimerDuration().isValid()) {
+                this.setValidationState(this.STATE_INVALID);
+                return;
+            }
             const currrentDuration = this.getTimerDuration().tz(this.tz, true);
 
             try {
@@ -202,7 +225,8 @@
             this.durationFieldUpdated();
 
             if (!this.getValidationState().valid) {
-                alert(this.getValidationState().message);
+                // The message is already shown under the time box and announced; move focus there to fix it.
+                this.el.input.focus();
                 return;
             }
 
@@ -242,8 +266,13 @@
 
         if (this.getValidationState().valid) {
             this.el.input.style.color = "black";
+            this.el.input.removeAttribute("aria-invalid");
+            if (this.el.error) this.el.error.textContent = "";
         } else {
-            this.el.input.style.color = "red";
+            // Text, not just color, tells the user what is wrong (WCAG 1.4.1, 3.3.1).
+            this.el.input.style.color = "#b10e1c";
+            this.el.input.setAttribute("aria-invalid", "true");
+            if (this.el.error) this.el.error.textContent = this.getValidationState().message;
         }
     }
 
@@ -275,7 +304,11 @@
     }
 
     getTimerDuration() {
-        return moment(this.el.datevalue.value + ' ' + this.el.input.value + ' ' + this.el.ampm.value, 'YYYY-MM-DD hh:mm A');
+        // Strict parsing: values such as 25:99 are rejected instead of being rolled forward silently.
+        return moment(
+            this.el.datevalue.value + ' ' + this.el.input.value.trim() + ' ' + this.el.ampm.value,
+            ['YYYY-MM-DD h:mm A', 'YYYY-MM-DD hh:mm A'],
+            true);
     }
     
     setTimerDuration(duration) {
@@ -288,6 +321,10 @@
 
 
     addMinutes(quantity) {
+        if (!this.getTimerDuration().isValid()) {
+            this.setValidationState(this.STATE_INVALID);
+            return;
+        }
         try {
             const currentDuration = this.getTimerDuration().tz(this.tz, true);
             const newDuration = new moment(currentDuration).add(quantity, 'm');
@@ -324,6 +361,11 @@
         this.tz = newTz;
         this.setCookieByName("tz", newTz, 30);
 
+        if (!this.getTimerDuration().isValid()) {
+            // Keep the user's entry and its error message; there is no valid time to convert.
+            return;
+        }
+
         const currrentDuration = this.getTimerDuration().tz(oldTz, true);
         const defaultDuration = currrentDuration.tz(this.tz);
         this.el.input.value = defaultDuration.format('hh:mm');
@@ -332,4 +374,3 @@
     }
 
 }
-

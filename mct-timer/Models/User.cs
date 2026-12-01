@@ -20,18 +20,18 @@ namespace mct_timer.Models
 
 
         [Display(Name = "Name")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Your name is required")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Enter your name.")]
         public string Name { get; set; }
 
         [Key]
         [Display(Name = "Email")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Your Email is required")]
-        [EmailAddress(ErrorMessage = "Invalid Email Address")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Enter your email address.")]
+        [EmailAddress(ErrorMessage = "Enter an email address in the format name@example.com.")]
         public string Email { get; set; }
 
         [Display(Name = "Password")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Your Password is required")]
-        [StringLength(255, ErrorMessage = "Must be 6 or more characters", MinimumLength = 6)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Enter your password.")]
+        [StringLength(255, ErrorMessage = "Use at least 6 characters.", MinimumLength = 6)]
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
@@ -656,20 +656,20 @@ namespace mct_timer.Models
         public string Altcha { get; set; }
 
         [Display(Name = "Email")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Your Email is required")]
-        [EmailAddress(ErrorMessage = "Invalid Email Address")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Enter your email address.")]
+        [EmailAddress(ErrorMessage = "Enter an email address in the format name@example.com.")]
         public string Email { get; set; }
 
         [Display(Name = "Password")]
         [PasswordPropertyText]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Your Password is required")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Enter your password.")]
         public string Password { get; set; }
 
-        [Display(Name = "Repeat Password")]
+        [Display(Name = "Confirm password")]
         [NotMapped]
         [PasswordPropertyText]
         [System.ComponentModel.DataAnnotations.Compare("Password")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Please repeat your Password")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Enter your new password again.")]
         public string Password_Conformation { get; set; }
 
         [HiddenInput()]

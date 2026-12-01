@@ -1,70 +1,63 @@
 ﻿@model mct_timer.Models.User
 
 @{
-    ViewData["Title"] = "Create your account";
+    ViewData["Title"] = "Create account";
 }
 
 
 
 <div id="gbmainbg">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/info" title="Help"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank"><img class="option" src="~/icons/location-w.png" title="image info" /></a>
+        <a href="https://maps.app.goo.gl/tSMZLH5erYiWjrQg6" target="_blank" rel="noopener" title="Image location (opens in a new tab)"><img class="option" src="~/icons/location-w.png" alt="Image location (opens in a new tab)" /></a>
     </div>
     <div id="location-info">
         Italy, Castle della Dragonara
     </div>
 
+    <main>
     <form id="newAccount" asp-action="Create">
-         <div class="form" style="width:500px">
-            <h1>@ViewData["Title"]</h1>
-            <span class="info">
-                To setup and save your settings please create your account or <a asp-controller="Account"
-                                                                                 asp-action="login">login</a> with existed account.
-            </span>
-            
-            
-            <div id="error" class="error">@Html.Raw(TempData["Error"])</div>
+         <div class="form form-narrow">
+            <h1>Create account</h1>
+            <p class="info">
+                Create an account to save your settings and upload backgrounds. Already have one? <a asp-controller="Account" asp-action="login">Sign in</a>.
+            </p>
+
+            <div id="error" class="error" role="alert">@Html.Raw(TempData["Error"])</div>
             <div asp-validation-summary="ModelOnly" class="error">
-                
+
             </div>
-            
 
-            <table cellpadding="5">
-                <tr>
-                    <td align="right"><label asp-for="Name" class="control-label"></label></td>
-                    <td>:</td>
-                    <td><input id="Name" asp-for="Name" class="form-control-text" /></td>
-                </tr>
-                <tr><td colspan="3"><span asp-validation-for="Name" class="text-danger"></span></td></tr>
-
-                <tr>
-                    <td align="right"><label asp-for="Email" class="control-label"></label></td>
-                    <td>:</td>
-                    <td><input id="Email" asp-for="Email" class="form-control-text" /></td>
-                </tr>
-                <tr><td colspan="3"><span asp-validation-for="Email" class="text-danger"></span></td></tr>
-
-                <tr>
-                    <td align="right"><label asp-for="Password" class="control-label"></label></td>
-                    <td>:</td>
-                    <td><input asp-for="Password" id="Password" class="form-control-text" /></td>
-                </tr>
-                <tr><td colspan="3"><span asp-validation-for="Password" class="text-danger"></span></td></tr>
-
-            </table>
+            <div class="field-row">
+                <label asp-for="Name" class="field-label">Name</label>
+                <input id="Name" asp-for="Name" autocomplete="name" class="form-control-text" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="field-row">
+                <label asp-for="Email" class="field-label">Email</label>
+                <input id="Email" asp-for="Email" type="email" autocomplete="email" class="form-control-text" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="field-row">
+                <label asp-for="Password" class="field-label">Password</label>
+                <input asp-for="Password" id="Password" type="password" autocomplete="new-password" class="form-control-text" aria-describedby="password-hint" />
+                <span id="password-hint" class="field-hint">Use at least 6 characters, including an uppercase letter, a lowercase letter and a number.</span>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
             <input asp-for="DefTZ" type="hidden" />
 
             <altcha-widget challengeurl="/Account/GetAltcha"></altcha-widget>
-            <br />
-            <div class="form-group">
-                <input type="button" value="BACK" class="back" onclick="javascript:location.href = '/'" />
-                <input type="button" value="Register" class="submit" onclick="javascript:checkpasswords(document.querySelector('#newAccount'))" />
+
+            <div class="form-actions">
+                <a href="/" class="back">Back</a>
+                <button type="button" class="submit" onclick="javascript:checkpasswords(document.querySelector('#newAccount'))">Create account</button>
             </div>
          </div>
     </form>
+    </main>
 </div>
 
 
@@ -92,39 +85,42 @@
 
         $(window).resize(() => menuUpdate());
 
+        function showError(message, fieldId) {
+            document.querySelector("#error").innerText = message;
+            if (fieldId) document.getElementById(fieldId).focus();
+        }
+
         function checkpasswords(formObj) {
                     var pass = document.querySelector("#Password").value;
                     var email = document.querySelector("#Email").value;
                     var name = document.querySelector("#Name").value;
 
-                    if (!document.querySelector("#altcha_checkbox").checked) {
-                        document.querySelector("#error").innerText = "Please complete captcha.";
+                    // Check the fields in the order they appear on the page.
+                    if (!name.length > 0) {
+                        showError("Enter your name.", "Name");
                         return;
                     }
-             
-
                     if (!email.length > 0) {
-                        document.querySelector("#error").innerText = "Please provide your email";
+                        showError("Enter your email address.", "Email");
                         return;
                     }
                     if (!pass.length > 0) {
-                        document.querySelector("#error").innerText = "Please provide your password";
+                        showError("Enter a password.", "Password");
                         return;
                     }
 
-                    if (!name.length > 0) {
-                        document.querySelector("#error").innerText = "Pleas provide your name";
+                    if (!checkpass(pass, document.querySelector("#error"))) {
+                        showError("Use at least 6 characters, including an uppercase letter, a lowercase letter and a number.", "Password");
                         return;
                     }
 
-                     if (checkpass(pass, document.querySelector("#error"))) {
-                         formObj.submit();
-                     }
-                    else {
-                         document.querySelector("#error").innerText = "Password must be 6 symbols long and contains capital, small letters and numbers.";
+                    if (!document.querySelector("#altcha_checkbox").checked) {
+                        showError("Select I'm not a robot.");
+                        return;
                     }
-                    return;
+
+                    formObj.submit();
                 }
-  
+
     </script>
 }

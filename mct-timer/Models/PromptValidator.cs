@@ -72,13 +72,13 @@ namespace mct_timer.Models
             // Null or empty check
             if (string.IsNullOrWhiteSpace(prompt))
             {
-                return new ValidationResult(false, "Prompt cannot be empty");
+                return new ValidationResult(false, "Describe the image you want to generate.");
             }
 
             // Length check (prevent excessive prompts)
             if (prompt.Length > 2000)
             {
-                return new ValidationResult(false, "Prompt is too long (max 2000 characters)");
+                return new ValidationResult(false, "Use 2,000 characters or fewer.");
             }
 
             // Check for banned keywords
@@ -87,7 +87,7 @@ namespace mct_timer.Models
 
             if (bannedWordFound != null)
             {
-                var reason = $"Prompt contains prohibited content: '{bannedWordFound}'";
+                var reason = $"Your description includes a word that isn't allowed ('{bannedWordFound}'). Try different wording.";
                 _logger.TrackTrace($"Prompt rejected: {reason}", severityLevel: Microsoft.ApplicationInsights.DataContracts.SeverityLevel.Information);
                 return new ValidationResult(false, reason);
             }
@@ -97,7 +97,7 @@ namespace mct_timer.Models
             {
                 if (pattern.IsMatch(prompt))
                 {
-                    var reason = "Prompt matches suspicious pattern that may violate policies";
+                    var reason = "Your description might not follow the content rules. Try different wording.";
                     _logger.TrackTrace($"Prompt flagged: {reason}", severityLevel: Microsoft.ApplicationInsights.DataContracts.SeverityLevel.Warning);
                     return new ValidationResult(false, reason);
                 }
@@ -107,13 +107,13 @@ namespace mct_timer.Models
             int specialCharCount = prompt.Count(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c));
             if (specialCharCount > prompt.Length * 0.3)
             {
-                return new ValidationResult(false, "Prompt contains excessive special characters");
+                return new ValidationResult(false, "Use fewer special characters.");
             }
 
             // Check for repeated characters (spam pattern)
             if (HasExcessiveRepetition(prompt))
             {
-                return new ValidationResult(false, "Prompt contains excessive character repetition");
+                return new ValidationResult(false, "Don't repeat the same character many times.");
             }
 
             _logger.TrackTrace($"Prompt validated successfully", severityLevel: Microsoft.ApplicationInsights.DataContracts.SeverityLevel.Verbose);

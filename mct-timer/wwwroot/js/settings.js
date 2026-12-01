@@ -33,7 +33,8 @@
                     if (!name) name = k;
                     var tz = name.split('|')[0];
                     var utc = moment.tz(tz).format('Z');
-                    return { offset: utc, text: utc + " | " + tz, value: tz, order: parseFloat(utc.replace(':', '.')) };
+                    // Same format as the start page: "(UTC-06:00) America/Chicago"
+                    return { offset: utc, text: "(UTC" + utc + ") " + tz.replaceAll('_', ' '), value: tz, order: parseFloat(utc.replace(':', '.')) };
                 })
                 .sort(function (a, b) {
                     return a.order - b.order;
@@ -58,24 +59,8 @@
         }
 
 
-        this.el.timezone.addEventListener("change", () => {
-            this.el.form.submit();
-        });
-
-        this.el.ampm.addEventListener("change", () => {
-            this.el.form.submit();
-        });
-
-        this.el.lang.addEventListener("change", () => {
-            this.el.form.submit();
-        });
-
-        this.el.cbg.addEventListener("click", () => {
-            location.href = '/cbg';
-        });
-        this.el.dbg.addEventListener("click", () => {
-            location.href = '/dbg';
-        });
+        // Settings are saved with the Save button. Changing a list no longer reloads the page
+        // without warning (WCAG 3.2.2 On input). Custom backgrounds and Default backgrounds are links.
     }
 }
 
@@ -92,9 +77,11 @@ class BgList {
 
             var img = bg.querySelector(".bg-review");
             var src = img.getAttribute("org-src").replace('/s/','/m/');
-            var title = "Background type: " + img.getAttribute("tp") ;
-            img.addEventListener('click', () => {
-                $("<div title='" + title + "'><img src='" + src + "'></div>")
+            var title = img.getAttribute("tp") + " background";
+            // The preview opens from the button around the picture, so it works with a keyboard too.
+            var previewTrigger = bg.querySelector(".bg-preview") || img;
+            previewTrigger.addEventListener('click', () => {
+                $("<div title='" + title + "'><img src='" + src + "' alt=''></div>")
                     .dialog({
                         minWidth: 550,
                         modal: true
@@ -106,7 +93,7 @@ class BgList {
 
             var info = bg.querySelector(".icon-info");
             info.addEventListener('click', () => {
-                $("<div title='Uploaded background info'><table cellpadding=10px><tr><td><img style='width:200px' src='" + src + "'></td><td><div>Type: " + img.getAttribute("tp") + "</div><div>Info: " + img.getAttribute("info") + "</div><div>Author: " + img.getAttribute("author") + "</div></td></tr></table>")
+                $("<div title='Background details'><table cellpadding=10px role='presentation'><tr><td><img style='width:200px' src='" + src + "' alt=''></td><td><div>Break type: " + img.getAttribute("tp") + "</div><div>Description: " + img.getAttribute("info") + "</div><div>Added by: " + img.getAttribute("author") + "</div></td></tr></table>")
                     .dialog({
                         minWidth: 400,
                         modal: true
@@ -148,6 +135,9 @@ class CustomBg {
 
             genInfo: document.querySelector('#genInfo'),
             uplInfo: document.querySelector('#uplInfo'),
+            uplDesc: document.querySelector('#uplDesc'),
+            uplBgType: document.querySelector('#uplBgType'),
+            submitBgType: document.querySelector('#BgType'),
          
 
         };        this.interval = new Map();
@@ -158,6 +148,8 @@ class CustomBg {
                 this.HideGenerate();
                 this.HideSubmit();
                 this.HideUpload();
+                // Return focus to the choice the user started from.
+                if (this.el.toUpload) this.el.toUpload.focus();
             })
         });
 
@@ -173,6 +165,7 @@ class CustomBg {
                 this.HideGenerate();
                 this.HideSubmit();
                 this.ShowUpload();
+                if (this.el.file) this.el.file.focus();
             });
         }        if (this.el.toGenerate) {
             this.el.toGenerate.addEventListener('click', () => {
@@ -180,6 +173,8 @@ class CustomBg {
                 this.ShowGenerate();
                 this.HideSubmit();
                 this.HideUpload();
+                const firstField = this.el.optGenerate ? this.el.optGenerate.querySelector('select, textarea, button') : null;
+                if (firstField) firstField.focus();
             });
         }
 
@@ -188,9 +183,8 @@ class CustomBg {
         if (this.el.optGenerate) {
             this.el.optGenerate.style.display = 'none';
         }
-        if (this.el.genInfo && this.el.uplInfo) {
-            this.el.genInfo.value = this.el.uplInfo.value = ''; //remove entered text
-        }
+        if (this.el.genInfo) this.el.genInfo.value = ''; //remove entered text
+        if (this.el.uplInfo) this.el.uplInfo.value = '';
     }
 
     ShowGenerate() { 
@@ -203,9 +197,9 @@ class CustomBg {
         if (this.el.optSubmit) {
             this.el.optSubmit.style.display = 'none';
         }
-        if (this.el.genInfo && this.el.uplInfo) {
-            this.el.genInfo.value = this.el.uplInfo.value = ''; //remove entered text
-        }
+        if (this.el.genInfo) this.el.genInfo.value = ''; //remove entered text
+        if (this.el.uplInfo) this.el.uplInfo.value = '';
+        if (this.el.uplDesc) this.el.uplDesc.value = '';
     }
 
     ShowSubmit() { 
@@ -257,10 +251,19 @@ class CustomBg {
     OnFileUploaded() {
         //clean error messages
         this.el.uplResult.value = "";
-        this.HideUpload();
-        this.ShowSubmit();
 
+        // One visible form: copy the break type and description into the save form and submit it.
+        if (this.el.uplInfo && this.el.uplDesc) this.el.uplInfo.value = this.el.uplDesc.value;
+        if (this.el.submitBgType && this.el.uplBgType) this.el.submitBgType.value = this.el.uplBgType.value;
 
+        if (this.el.uplInfo && this.el.uplInfo.form) {
+            this.el.uplResult.value = "Saving your background...";
+            this.el.uplInfo.form.submit();
+        } else {
+            //fallback to the original two-step flow
+            this.HideUpload();
+            this.ShowSubmit();
+        }
     }
 
     ShowValidaitonError(eror) {

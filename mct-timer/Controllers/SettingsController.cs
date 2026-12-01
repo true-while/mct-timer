@@ -225,7 +225,7 @@ namespace mct_timer.Controllers
             if (string.IsNullOrEmpty(Request.ContentType) || !MultipartRequestHelper.IsMultipartContentType(Request.ContentType))
             {
                 ModelState.AddModelError("File",
-                    $"The request couldn't be processed (Error 1).");
+                    $"We couldn't process the upload. Try again.");
 
                 return BadRequest(ModelState);
             }
@@ -252,7 +252,7 @@ namespace mct_timer.Controllers
                         .HasFileContentDisposition(contentDisposition))
                     {
                         ModelState.AddModelError("File",
-                            $"Did you select file for uploading?");
+                            $"Choose an image file to upload.");
                         // Log error
 
                         return BadRequest(ModelState);
@@ -327,7 +327,7 @@ namespace mct_timer.Controllers
 
                         if (string.IsNullOrEmpty(bg.Info))
                         {
-                            TempData["Error"] = "The images info should be provided.";
+                            TempData["Error"] = "Describe your image.";
                         }                        else
                         {
                             bg.id = Guid.NewGuid().ToString();
@@ -409,14 +409,14 @@ namespace mct_timer.Controllers
                     // Validate Altcha before proceeding
                     if (bg?.Altcha == null)
                     {
-                        TempData["Error"] = "Please complete Altcha verification.";
+                        TempData["Error"] = "Select I'm not a robot.";
                     }
                     else
                     {
                         var validationResult = await _altcha.Validate(bg.Altcha);
                         if (!validationResult.IsValid)
                         {
-                            TempData["Error"] = "Altcha verification failed. Please try again.";
+                            TempData["Error"] = "We couldn't confirm that you're not a robot. Try again.";
                             _logger.TrackEvent("AltchaValidationFailedForAIGeneration", new Dictionary<string, string> 
                             { 
                                 { "user", jwt.Claims?.FirstOrDefault(x => x.Type == "Email")?.Value ?? "unknown" },
@@ -442,10 +442,10 @@ namespace mct_timer.Controllers
 
                                 if (!user.IsAIActivityAllowed(maxAI))
                                 {
-                                    TempData["Error"] = $"You have already reach the limit of AI generated backgrounds. Please try again in {user.WhenAIAvaiable(maxAI)}";
+                                    TempData["Error"] = $"You've reached the limit for AI backgrounds. Try again in {user.WhenAIAvaiable(maxAI)}.";
                                 }                                else if (string.IsNullOrEmpty(bg.Info))
                                 {
-                                    TempData["Error"] = $"The prompt for image generation must be provided.Please try again.";
+                                    TempData["Error"] = $"Describe the image you want to generate.";
                                 }
                                 else
                                 {

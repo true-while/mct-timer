@@ -43,7 +43,8 @@ body {
         padding: 05px;
     }
 
-    .location:hover + #location-info {
+    .location:hover + #location-info,
+    .location:focus-within + #location-info {
         cursor: pointer;
         display: block;
     }
@@ -68,6 +69,17 @@ body {
         padding: 05px;
         cursor: pointer;
     }
+
+    .menu a,
+    .location a {
+        display: inline-block;
+        border-radius: 6px;
+    }
+
+        .menu a:hover,
+        .location a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
 
 
 .the-progress {
@@ -128,16 +140,28 @@ body {
 
 .form .submit {
     color: white;
-    background: green;
-    border-radius: 15px;
-    padding: 5px;
+    background: #0f6cbd;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 8px 20px;
     margin-left: 5px;
-    height: 50px;
+    min-height: 44px;
     display: inline-flex;
+    align-items: center;
     justify-content: center;
-    font: 600 20px Segoe UI;
-    text-transform: uppercase;
+    font: 600 18px Segoe UI;
+    cursor: pointer;
+    text-decoration: none;
 }
+
+    .form .submit:hover {
+        background: #115ea3;
+        color: white;
+    }
+
+    .form .submit:active {
+        background: #0f548c;
+    }
 
 .form table {
     margin: 20px 0px 20px 0px;
@@ -149,21 +173,33 @@ body {
 }
 
 .form .back {
-    color: white;
-    background: purple;
-    border-radius: 15px;
-    padding: 5px;
+    color: #242424;
+    background: white;
+    border: 1px solid #8a8a8a;
+    border-radius: 6px;
+    padding: 8px 20px;
     margin-left: 5px;
-    height: 50px;
+    min-height: 44px;
     display: inline-flex;
+    align-items: center;
     justify-content: center;
-    font: 400 20px Segoe UI;
-    text-transform: uppercase;
+    font: 600 18px Segoe UI;
+    cursor: pointer;
+    text-decoration: none;
 }
+
+    .form .back:hover {
+        background: #f5f5f5;
+        color: #242424;
+    }
+
+    .form .back:active {
+        background: #e0e0e0;
+    }
 
 .form .error {
     margin: 10px 0 10px 0;
-    color: red;
+    color: #b10e1c;
     font-style: italic;
     font: 500 16px Segoe UI;
 }
@@ -178,7 +214,7 @@ body {
 }
 
 .form .text-danger {
-    color: darkred;
+    color: #b10e1c;
     font-style: italic;
     font: 500 16px Segoe UI;
 }
@@ -235,3 +271,187 @@ body {
     font: 400 18px Segoe UI;
     color: white;
 }
+
+
+/* ---------------------------------------------------------------
+   Shared accessibility and component styles (Fluent 2 based)
+   --------------------------------------------------------------- */
+
+/* Text that screen readers announce but that is not shown on screen */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* One visible focus indicator for every control (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+.select2-selection:focus-visible {
+    outline: 3px solid #0f6cbd;
+    outline-offset: 2px;
+}
+
+/* Header and location controls sit on dark backgrounds, so use white */
+.menu a:focus-visible,
+.location a:focus-visible,
+.menu button:focus-visible {
+    outline-color: white;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font: 600 18px Segoe UI;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primary-action {
+    background: #0f6cbd;
+    color: white;
+}
+
+    .btn-primary-action:hover {
+        background: #115ea3;
+        color: white;
+    }
+
+    .btn-primary-action:active {
+        background: #0f548c;
+    }
+
+.btn-secondary {
+    background: white;
+    color: #242424;
+    border-color: #8a8a8a;
+}
+
+    .btn-secondary:hover {
+        background: #f5f5f5;
+        color: #242424;
+    }
+
+    .btn-secondary:active {
+        background: #e0e0e0;
+    }
+
+.btn-small {
+    min-height: 32px;
+    padding: 4px 12px;
+    font: 600 14px Segoe UI;
+}
+
+/* A button that looks like a link (for actions such as Use my time zone) */
+.link-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    padding: 4px;
+    color: #0f6cbd;
+    font: 600 16px Segoe UI;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+    .link-button img {
+        height: 20px;
+    }
+
+/* Field labels, hints and errors */
+.field-label {
+    display: block;
+    font: 600 18px Segoe UI;
+    color: #242424;
+    margin-bottom: 4px;
+}
+
+.field-hint {
+    display: block;
+    font: 400 14px Segoe UI;
+    color: #424242;
+    margin-top: 4px;
+}
+
+.field-error {
+    display: block;
+    font: 600 15px Segoe UI;
+    color: #b10e1c;
+    margin-top: 6px;
+}
+
+input[aria-invalid="true"] {
+    border-color: #b10e1c !important;
+}
+
+/* Forms keep their width on large screens and shrink on small ones */
+.form-narrow {
+    width: 500px;
+    max-width: calc(100% - 32px);
+    box-sizing: border-box;
+}
+
+.form-wide {
+    width: 600px;
+    max-width: calc(100% - 32px);
+    box-sizing: border-box;
+}
+
+.form h1 {
+    font: 600 28px Segoe UI;
+}
+
+.form .field-row {
+    margin: 16px 0;
+}
+
+.form .form-control-text {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form .form-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+    .form .form-actions .submit,
+    .form .form-actions .back {
+        margin-left: 0;
+    }
+
+@media (max-width: 600px) {
+    .form {
+        margin: 16px;
+        padding: 16px;
+        font-size: 18px;
+    }
+
+    #preset-secondbg {
+        margin: 8px;
+    }
+}
+/* Header menu: same spacing and site name on every page */
+.menu { margin: 8px 8px 0 0; padding: 4px 6px; text-align: center; z-index: 10; }
+.menu::after { content: "aka.ms/timer"; display: block; padding: 0 4px 2px; font: 400 18px "Segoe UI", sans-serif; color: white; white-space: nowrap; }

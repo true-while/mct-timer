@@ -45,12 +45,12 @@ class PromptValidator {
     validate(prompt) {
         // Null or empty check
         if (!prompt || prompt.trim() === "") {
-            return { isValid: false, reason: "Prompt cannot be empty." };
+            return { isValid: false, reason: "Describe the image you want to generate." };
         }
 
         // Length check (prevent excessive prompts)
         if (prompt.length > 2000) {
-            return { isValid: false, reason: "Prompt is too long (max 2000 characters)." };
+            return { isValid: false, reason: "Use 2,000 characters or fewer." };
         }
 
         // Check for banned keywords
@@ -59,7 +59,7 @@ class PromptValidator {
             if (lowerPrompt.includes(keyword.toLowerCase())) {
                 return { 
                     isValid: false, 
-                    reason: `Prompt contains prohibited content: '${keyword}'.` 
+                    reason: `Your description includes a word that isn't allowed ('${keyword}'). Try different wording.` 
                 };
             }
         }
@@ -69,7 +69,7 @@ class PromptValidator {
             if (pattern.test(prompt)) {
                 return { 
                     isValid: false, 
-                    reason: "Prompt matches suspicious pattern that may violate policies." 
+                    reason: "Your description might not follow the content rules. Try different wording." 
                 };
             }
         }

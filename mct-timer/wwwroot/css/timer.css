@@ -8,8 +8,9 @@
 .ql-editor {
     font-size:18pt;
     resize: both;
-    min-width: 400px;
+    min-width: min(400px, 100%);
     width: 400px;
+    max-width: 100%;
     overflow-y: scroll;
     border-style: solid;
     border-width: 2px;
@@ -69,20 +70,53 @@
 
     .infopad #alert {
         position: absolute;
-        width: 25px;
-        top: 13px;
-        left: 10px;
-        cursor:pointer;
+        top: 6px;
+        left: 6px;
+        min-width: 36px;
+        min-height: 36px;
+        padding: 4px;
+        border: none;
+        border-radius: 6px;
+        background: none;
+        cursor: pointer;
     }
+
+        .infopad #alert:hover {
+            background: #f5f5f5;
+        }
+
+        .infopad #alert[aria-pressed="true"] {
+            background: #ebf3fc;
+        }
 
     .infopad .title {
         font: 600 20px Segoe UI;
-        color: darkblue;
+        color: #242424;
+        margin: 0;
+    }
+
+    .infopad .end-message {
+        font: 600 16px Segoe UI;
+        color: #b10e1c;
+    }
+
+    .infopad .new-timer {
+        margin-top: 4px;
+    }
+
+    .infopad .timer-actions {
+        display: flex;
+        justify-content: center;
+        gap: 2px;
     }
 
     .infopad .numbers {
         font: 400 60px Segoe UI;
         color: black;
+    }
+
+    .infopad #resume.numbers {
+        line-height: 1.1;
     }
 
     .infopad #zone {
@@ -114,9 +148,17 @@
     border-radius: 50%;
     border: none;
     color: white;
-    background: #8208e6;
+    background: #0f6cbd;
     cursor: pointer;
 }
+
+    .timer__btn:hover {
+        background: #115ea3;
+    }
+
+    .timer__btn:active {
+        background: #0f548c;
+    }
 .material-icons {
     width: 30px;
     height: 30px;
@@ -124,14 +166,9 @@
     justify-content: center;
 }
 
-.timer__btn--reset {
-    background-color: green;
-
-}
-.timer__btn--music {
-    background-color: darkorange;
-}
-.timer__btn--home {
-    background-color: purple;
-}
-
+/* All three running-page buttons share one style: same role, same color (Fluent 2 consistency).
+   White icons on #0f6cbd meet the 3:1 non-text contrast minimum (WCAG 1.4.11). */
+#timer-title { padding-left: 30px; font-size: 18px; }
+.infopad #alert { top: 4px; left: 4px; min-width: 40px; min-height: 40px; padding: 2px; }
+.infopad #alert img { width: 32px; height: 32px; }
+#timer-title { padding-left: 40px; }

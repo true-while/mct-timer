@@ -147,7 +147,7 @@ namespace mct_timer.Models
             {
                 modelState.AddModelError(formFile.Name,
                     $"{fieldDisplayName}({trustedFileNameForDisplay}) upload failed. " +
-                    $"Please contact the Help Desk for support. Error: {ex.HResult}");
+                    $"Try again. If the problem continues, report it on GitHub. Error: {ex.HResult}");
                 
                 ai.TrackException(ex);
             }
@@ -194,7 +194,7 @@ namespace mct_timer.Models
             {
                 modelState.AddModelError("File",
                     "The upload failed. " +
-                    $" for support. Error: {ex.HResult}");
+                    $"Try again. If the problem continues, report it on GitHub. Error: {ex.HResult}");
                 ai.TrackException(ex);
             }
 

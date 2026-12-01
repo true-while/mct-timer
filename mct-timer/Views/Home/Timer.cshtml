@@ -2,47 +2,58 @@
 
 
 @{
-    ViewData["Title"] = "MCT Timer";
+    ViewData["Title"] = "Timer";
+    var settingsLabel = Context.Request.Cookies.ContainsKey("jwt") ? "Settings" : "Sign in to customize";
 }
 <div id="gbmainbg" style="overflow:auto">
-    <div id="menu" class="menu">
-       <div class="project-name">aka.ms/timer</div>
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/sets" target="_blank" rel="noopener" title="@settingsLabel (opens in a new tab)"><img class="option" src="~/icons/gear-w.png" alt="@settingsLabel (opens in a new tab)" /></a>
+        <a href="/info" target="_blank" rel="noopener" title="Help (opens in a new tab)"><img class="option" src="~/icons/info-w.png" alt="Help (opens in a new tab)" /></a>
+    </nav>
     <div id="bingbg" class="bingbg" style="display:none">
-        <a href="https://www.bing.com/apps/wallpaper"><img src="/bg-lib/bingbg.png" title="Bing backgrounds"/></a>
+        <a href="https://www.bing.com/apps/wallpaper" target="_blank" rel="noopener"><img src="/bg-lib/bingbg.png" alt="Bing wallpapers (opens in a new tab)" title="Bing wallpapers (opens in a new tab)" /></a>
     </div>
-    <div id="group">
-        <table id="group-tbl">
+    <main id="group">
+        <h1 class="visually-hidden">Timer</h1>
+        <table id="group-tbl" role="presentation">
             <tr>
                 <td >
                     <div class="infopad">
-                        
-                    
-                        <div class="title">remain time</div>
+
+
+                        <h2 class="title" id="timer-title">Time remaining</h2>
                         <div id="timer">
-                            <img id="alert" src="/icons/bells-off.png" width="25" />
+                            <button type="button" id="alert" class="alarm-btn" aria-pressed="false" title="Alarm (off)">
+                                <img id="alert-icon" src="/icons/bells-off.png" width="25" alt="" />
+                                <span class="visually-hidden">Alarm</span>
+                            </button>
                             <audio id="time-is-up" src="/audio/beep30.mp3"></audio>
                             <audio id="intro-music" src="/audio/intro.mp3"></audio>
-                            <div class="numbers">
+                            <div class="numbers" role="timer" aria-labelledby="timer-title">
                                 <span id="timer__part1">00</span><span id="timer__devider">:</span><span id="timer__part2">00</span>
                             </div>
-                            <div>
-                                <button type="button" class="timer__btn timer__btn--music">
-                                    <img class="material-icons" src="/icons/music.png" title="play music" />
+                            <div id="timer-end-message" class="end-message" hidden>Class is resuming.</div>
+                            <div class="timer-actions">
+                                <button type="button" class="timer__btn timer__btn--music" aria-label="Play music" title="Play music">
+                                    <img class="material-icons" src="/icons/music.png" alt="" />
                                 </button>
-                                <button type="button" class="timer__btn timer__btn--home">
-                                    <img class="material-icons" src="/icons/home-w.png" title="return to home"/>
+                                <button type="button" class="timer__btn timer__btn--home" aria-label="Back to setup" title="Back to setup">
+                                    <img class="material-icons" src="/icons/home-w.png" alt="" />
                                 </button>
-                                <button type="button" class="timer__btn timer__btn--reset">
-                                    <img class="material-icons" src="/icons/reset-w.png" title="restart timer"/>
+                                <button type="button" class="timer__btn timer__btn--reset" aria-label="Restart timer" title="Restart timer">
+                                    <img class="material-icons" src="/icons/reset-w.png" alt="" />
                                 </button>
                             </div>
+                            <a id="new-timer" class="btn btn-secondary btn-small new-timer" href="/" hidden>New timer</a>
                         </div>
+                        <!-- Announces start, one minute left and time's up to screen readers without reading every second -->
+                        <div id="timer-status" class="visually-hidden" role="status" aria-live="polite"></div>
                     </div>
                 </td>
                 <td align="left" class="infopad-td">
                     <div class="infopad">
-                        <div class="title">resume at</div>
+                        <h2 class="title">Class resumes at</h2>
                         <div id="resume" class="numbers">
                             <div>
                                 <span id="when__part1"></span><span id="when__devider"></span><span id="when__part2"></span><span id="am"></span>
@@ -56,7 +67,7 @@
             <tr>
                 <td colspan="2" valign="top">
                     <div id="editormain">
-                        <!--div id="note">note +</!div-->
+                        <span id="editor-label" class="visually-hidden">Message for learners</span>
                         <div id="editor">
                         </div>
                     </div>
@@ -66,7 +77,7 @@
         </table>
 
 
-    </div>
+    </main>
 </div>
 
 
@@ -107,13 +118,13 @@
         $(document).ready(function () {
            // Only set background if a visible background is available
            if ('@Model.BGUrl' && '@Model.BGUrl' !== '~/bg-lib/default.png') {
-               document.querySelector("#gbmainbg").style.backgroundImage = "url('@Model.BGUrl')";
+               var bgProbe = new Image(); bgProbe.onload = function () { document.querySelector("#gbmainbg").style.backgroundImage = "url('@Model.BGUrl')"; }; bgProbe.onerror = function () { document.querySelector("#gbmainbg").style.backgroundImage = "url(/bg-lib/index.jpg)"; }; bgProbe.src = '@Model.BGUrl';
            } else {
                // Fallback to default only if needed
                document.querySelector("#gbmainbg").style.backgroundImage = "url(../bg-lib/default.jpg)";
            }
            menuUpdate();
-           
+
            // Watch for changes to #gbmainbg container size (e.g., when editor grows)
            const gbmainbg = document.querySelector("#gbmainbg");
            const resizeObserver = new ResizeObserver(() => menuUpdate());
@@ -121,6 +132,6 @@
         })
 
         $(window).resize(() => menuUpdate());
-   
+
     </script>
 }

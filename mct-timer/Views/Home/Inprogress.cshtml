@@ -3,26 +3,24 @@
 }
 
 <div id="gbmainbg">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+    </nav>
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/JLcJZruMAiN5MqRA9" target="_blank"><img class="option" src="~/icons/location-w.png" title="image info" /></a>
+        <a href="https://maps.app.goo.gl/JLcJZruMAiN5MqRA9" target="_blank" rel="noopener" title="Image location (opens in a new tab)"><img class="option" src="~/icons/location-w.png" alt="Image location (opens in a new tab)" /></a>
     </div>
     <div id="location-info">
         Turkey, Gücek
     </div>
     
-    <form>
-    <div id="settings-secondbg">
+    <main id="settings-secondbg">
         <div id="settings-set">
             <div class="settings-text">
                 <h1>Settings</h1>
-                <p>coming soon....</p>
+                <p>Coming soon.</p>
             </div>
         </div>
-    </div>
-    </form>
+    </main>
 
 
 </div>
@@ -30,8 +28,6 @@
 
 @section Scripts
 {
-    <script type="text/javascript" src="~/js/preset.js" asp-append-version="true"></script>
-
     <script>
 
         function menuUpdate() {
