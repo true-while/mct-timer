@@ -14,6 +14,10 @@
          $"{cdn}/video/Scenario2.mp4",
          $"{cdn}/video/Scenario2.jpg",
          "Start a 10-minute coffee break either with the plus 10 button and the coffee cup icon, or with the one-click 10-minute coffee break button, then use the green button to restart the countdown and the bell icon to enable music and notifications. The alarm sounds eight seconds before the end, but fully covering the browser window with another one stops the timer from updating and the alarm from playing."),
+        ("Scenario 3: Customizing backgrounds",
+         $"{cdn}/video/Scenario3.mp4",
+         $"{cdn}/video/Scenario3.jpg",
+         "Learn how to personalize your timer experience by managing default backgrounds, uploading your own images, or generating unique backgrounds with AI. This video walks you through customizing your account settings, including time format, language preferences, and background visibility. Discover how to create and manage custom backgrounds for different break types, including lunch, coffee breaks, opening sessions, and labs."),
     };
 }
 
@@ -93,7 +97,9 @@
             </div>
 
             <div id="videos" class="info-text" style="display: none;">
-                <h1>Videos</h1>
+                <div class="video-header-row">
+                    <h1>Videos</h1>
+                 </div>
                 @if (videos.Count == 0)
                 {
                     <p>No videos available yet.</p>
@@ -169,12 +175,61 @@
                     document.getElementById(panel).style.display = on ? "block" : "none";
                     document.getElementById(header).classList.toggle("active", on);
                 }
+                // Keep the URL in sync so the current tab can be bookmarked or shared.
+                const hash = "#" + name;
+                if (location.hash !== hash) {
+                    history.replaceState(null, "", hash);
+                }
+            }
+
+            function fallbackCopyToClipboard(text) {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                } catch (e) {
+                    // Clipboard access isn't available; the user can still copy manually.
+                }
+                document.body.removeChild(ta);
+            }
+
+            function copyVideoLink() {
+                const url = location.origin + location.pathname + "#videos";
+                const btn = document.getElementById("copy-video-link");
+                const showCopied = () => {
+                    if (!btn) return;
+                    const original = btn.dataset.label || btn.textContent;
+                    btn.dataset.label = original;
+                    btn.textContent = "Link copied!";
+                    btn.classList.add("copied");
+                    setTimeout(() => {
+                        btn.textContent = original;
+                        btn.classList.remove("copied");
+                    }, 2000);
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(showCopied).catch(() => {
+                        fallbackCopyToClipboard(url);
+                        showCopied();
+                    });
+                } else {
+                    fallbackCopyToClipboard(url);
+                    showCopied();
+                }
             }
 
             $(document).ready(function () {
                 document.querySelector("#gbmainbg").style.backgroundImage = "url(/bg-lib/info.jpg)";
                 menuUpdate();
-                showTab("user-manual"); // Show User Manual by default
+                // Open the Videos tab directly when arriving via a shared "#videos" link.
+                const initialTab = tabs[location.hash.slice(1)] ? location.hash.slice(1) : "user-manual";
+                showTab(initialTab);
             })
 
             $(window).resize(() => menuUpdate());
