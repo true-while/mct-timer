@@ -1,0 +1,51 @@
+@{
+    Layout = "_Layout";
+    var isSignedIn = Context.Request.Cookies.ContainsKey("jwt");
+    var settingsLabel = isSignedIn ? "Settings" : "Sign in to customize";
+    var activeTab = ViewData["ActiveTab"] as string ?? "user-manual";
+}
+
+<div id="gbmainbg">
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/sets" title="@settingsLabel"><img class="option" src="~/icons/gear-w.png" alt="@settingsLabel" /></a>
+        <a href="/info" title="Help" aria-current="page"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
+
+    <div id="loc" class="location">
+        <a href="https://maps.app.goo.gl/hbQkUNNToMNu8HFx9" target="_blank" rel="noopener" title="Image location (opens in a new tab)"><img class="option"
+                src="~/icons/location-w.png" alt="Image location (opens in a new tab)" /></a>
+    </div>
+
+    <div id="location-info">
+        Turkey, Kekova
+    </div>
+
+    <main id="info-secondbg">
+        <nav class="info-header-container" aria-label="Help topics">
+            <a class="info-header@(activeTab == "user-manual" ? " active" : "")" id="manual-header" href="/info" aria-current="@(activeTab == "user-manual" ? "page" : null)">User guide</a>
+            <a class="info-header@(activeTab == "videos" ? " active" : "")" id="videos-header" href="/info/videos" aria-current="@(activeTab == "videos" ? "page" : null)">Videos</a>
+            <a class="info-header@(activeTab == "about-project" ? " active" : "")" id="about-header" href="/info/about" aria-current="@(activeTab == "about-project" ? "page" : null)">About</a>
+        </nav>
+        <div id="info-set">
+            @RenderBody()
+        </div>
+    </main>
+</div>
+
+@section Scripts
+{
+    <script>
+        function menuUpdate() {
+            outOfScrollPosition(document.querySelector("#gbmainbg"), document.querySelector("#menu"));
+            outOfScrollPosition(document.querySelector("#gbmainbg"), document.querySelector("#loc"));
+        }
+
+        $(document).ready(function () {
+            document.querySelector("#gbmainbg").style.backgroundImage = "url(/bg-lib/info.jpg)";
+            menuUpdate();
+        });
+
+        $(window).resize(() => menuUpdate());
+    </script>
+}

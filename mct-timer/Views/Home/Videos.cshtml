@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Videos";
+    ViewData["ActiveTab"] = "videos";
+    Layout = "_InfoLayout";
+
+    // Static website endpoint; the blob endpoint rejects anonymous access on this account.
+    var cdn = (ViewData["CDNUrl"] as string ?? "").TrimEnd('/');
+
+    var videos = new List<(string Title, string Url, string Poster, string Description)>
+    {
+        ("Scenario 1: Welcome screen before class",
+         $"{cdn}/video/Scenario1.mp4",
+         $"{cdn}/video/Scenario1.jpg",
+         "Select your time zone, and then select the Wait break type. In Timer ends at, enter the time class starts, or use Next hour, +1 min, −1 min, +5 min and +10 min to set it. Select Start timer, and then type and format your welcome message in the message box. Resize the message box as needed, and then select Play music. For a Teams or Zoom session, share your screen and include your computer sound. For an in-person session, show the timer and play the music through the room's display and speakers."),
+        ("Scenario 2: 10-minute coffee break",
+         $"{cdn}/video/Scenario2.mp4",
+         $"{cdn}/video/Scenario2.jpg",
+         "To start a 10-minute coffee break in one click, select the 10 min coffee preset. To set it up yourself, select the Coffee break type, select +10 min, and then select Start timer. While the timer runs, select Restart timer to start the countdown again, or select Play music to turn music on or off. To return to the start page, select Back to setup. Select Alarm to play a sound 8 seconds before the break ends. Keep the timer window at least partly visible. If another window completely covers it, the countdown can stop updating and the alarm might not play."),
+        ("Scenario 3: Customize backgrounds",
+         $"{cdn}/video/Scenario3.mp4",
+         $"{cdn}/video/Scenario3.jpg",
+         "Select Sign in to customize, and then sign in or create an account. In Settings, choose your default time zone and a 12-hour or 24-hour time format, and then select Save. To choose which included backgrounds are displayed while a timer runs, select Default backgrounds, and then select Hide on any background you don't want to use. To use your own images, select Custom backgrounds. You can add up to three custom backgrounds for each break type: Coffee, Lunch, Lab and Wait. To add an image from your computer, select Upload, choose the file and break type, describe the image, and then select Upload. To create a background with AI, select Generate with AI, choose the break type, describe the background you want, and then select Generate."),
+    };
+}
+
+<div id="videos" class="info-text">
+    <h1>Videos</h1>
+    @if (videos.Count == 0)
+    {
+        <p>No videos available yet.</p>
+    }
+    else
+    {
+        <div class="video-grid">
+            @foreach (var v in videos)
+            {
+                <div class="video-item">
+                    <div class="video-title">@v.Title</div>
+                    <div class="video-frame">
+                        <video controls preload="none" poster="@v.Poster" src="@v.Url" title="@v.Title"></video>
+                    </div>
+                    <p>@v.Description</p>
+                </div>
+            }
+        </div>
+    }
+</div>

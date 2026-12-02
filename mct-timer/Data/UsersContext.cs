@@ -22,9 +22,9 @@ using System.Reflection.Emit;
                 builder.HasDefaultContainer("Users");
 
                 builder.Entity<User>()
-                    .ToContainer("Users");
+                    .ToContainer("Users")
+                    .HasPartitionKey(u => u.Email);
 
-           
         }
 
 }

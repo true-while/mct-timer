@@ -194,6 +194,16 @@ app.MapControllerRoute(
     defaults: new { controller = "Home", action = "Info" });
 
 app.MapControllerRoute(
+    name: "InfoVideos",
+    pattern: "/info/videos",
+    defaults: new { controller = "Home", action = "Videos" });
+
+app.MapControllerRoute(
+    name: "InfoAbout",
+    pattern: "/info/about",
+    defaults: new { controller = "Home", action = "About" });
+
+app.MapControllerRoute(
     name: "Timer",
     pattern: "/timer/{m?}/{z?}/{t?}",
     defaults: new { controller = "Home", action = "Timer" });

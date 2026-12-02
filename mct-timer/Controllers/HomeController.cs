@@ -63,7 +63,17 @@ namespace mct_timer.Controllers
 
         public IActionResult Info()
         {
+            return View();
+        }
+
+        public IActionResult Videos()
+        {
             ViewData["CDNUrl"] = _config.Value.WebCDN;
+            return View();
+        }
+
+        public IActionResult About()
+        {
             return View();
         }
 

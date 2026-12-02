@@ -1,238 +1,88 @@
-﻿@{
-    ViewData["Title"] = "About the project";
-
-    // Static website endpoint; the blob endpoint rejects anonymous access on this account.
-    var cdn = (ViewData["CDNUrl"] as string ?? "").TrimEnd('/');
-
-    var videos = new List<(string Title, string Url, string Poster, string Description)>
-    {
-        ("Scenario 1: Welcome screen before class",
-         $"{cdn}/video/Scenario1.mp4",
-         $"{cdn}/video/Scenario1.jpg",
-         "Set the time zone, use the Top Hour and add-minutes buttons to schedule a short countdown, then start the timer and compose a formatted welcome message. Resize the message box and timer, start the music, and share your computer sound in Teams while participants join."),
-        ("Scenario 2: 10-minute coffee break",
-         $"{cdn}/video/Scenario2.mp4",
-         $"{cdn}/video/Scenario2.jpg",
-         "Start a 10-minute coffee break either with the plus 10 button and the coffee cup icon, or with the one-click 10-minute coffee break button, then use the green button to restart the countdown and the bell icon to enable music and notifications. The alarm sounds eight seconds before the end, but fully covering the browser window with another one stops the timer from updating and the alarm from playing."),
-        ("Scenario 3: Customizing backgrounds",
-         $"{cdn}/video/Scenario3.mp4",
-         $"{cdn}/video/Scenario3.jpg",
-         "Learn how to personalize your timer experience by managing default backgrounds, uploading your own images, or generating unique backgrounds with AI. This video walks you through customizing your account settings, including time format, language preferences, and background visibility. Discover how to create and manage custom backgrounds for different break types, including lunch, coffee breaks, opening sessions, and labs."),
-    };
+@{
+    ViewData["Title"] = "User guide";
+    ViewData["ActiveTab"] = "user-manual";
+    Layout = "_InfoLayout";
 }
 
-<div id="gbmainbg">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-        <img class="option" src="~/icons/gear-w.png" title="settings" onclick="javascript:location.href='/sets'" />
-        <img class="option" src="~/icons/info-w.png" title="info" onclick="javascript:location.href='/info'" />
-    </div>
+<div id="user-manual" class="info-text">
+    <h1>Get started</h1>
+    <p>MCT Timer helps you run class breaks. Choose a break type and the time class resumes, start the timer, and share your screen so everyone knows when to come back. You don't need an account to run a timer.</p>
 
-    <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/hbQkUNNToMNu8HFx9" target="_blank"><img class="option"
-                src="~/icons/location-w.png" title="image info" /></a>
-    </div>
+    <hr>
+    <h2>Set up a timer</h2>
+    <img src="~/help/preset.png" alt="The MCT Timer start page with seven numbered areas: the Time zone list, the Use my time zone button, the Break type options, the Timer ends at box, the time adjustment buttons, the Start timer button, and presets grouped by break type." style="width:100%; max-width:800px; margin-bottom:20px;" />
+    <ul style="list-style-type: none;">
+        <li>1 - In <b>Time zone</b>, select your time zone. To search, type a city name, such as Chicago.</li>
+        <li>2 - To switch back to your device's time zone, select <b>Use my time zone</b>.</li>
+        <li>3 - Under <b>Break type</b>, select <b>Coffee</b>, <b>Lunch</b>, <b>Lab</b> or <b>Wait</b>. The break type sets which backgrounds are displayed while the timer runs.</li>
+        <li>4 - In <b>Timer ends at</b>, enter the time class resumes in hh:mm format, and then select <b>AM</b> or <b>PM</b>.</li>
+        <li>5 - To adjust the end time, select <b>Next hour</b>, <b>+1 min</b>, <b>−1 min</b>, <b>+5 min</b> or <b>+10 min</b>.</li>
+        <li>6 - Select <b>Start timer</b>.</li>
+        <li>7 - To start a common break in one step, select a preset instead. Presets are grouped by break type, and each one starts right away.</li>
+    </ul>
 
-    <div id="location-info">
-        Turkey, Kekova
-    </div>
+    <hr>
+    <h2>While the timer runs</h2>
+    <img src="~/help/timer.png" alt="The running timer with eight numbered areas: the Alarm button, the Time remaining countdown, the Play music, Back to setup and Restart timer buttons, the Class resumes at card, the formatting toolbar, and the message box." style="width:100%; max-width:800px; margin-bottom:20px;" />
+    <ul style="list-style-type: none;">
+        <li>1 - Select <b>Alarm</b> to play a sound 8 seconds before the timer ends. Select it again to turn the alarm off.</li>
+        <li>2 - <b>Time remaining</b> counts down to zero.</li>
+        <li>3 - Select <b>Play music</b> to play music during the break. Select <b>Stop music</b> to stop it.</li>
+        <li>4 - To return to the start page, select <b>Back to setup</b>.</li>
+        <li>5 - Select <b>Restart timer</b> to start the full countdown again.</li>
+        <li>6 - <b>Class resumes at</b> shows the end time and the time zone.</li>
+        <li>7 - Use the formatting toolbar to add headings, bold or italic text, a bulleted list, alignment and text color.</li>
+        <li>8 - Type a message for your learners in the message box. To resize the box, drag its lower-right corner.</li>
+    </ul>
+    <p><b>Important:</b> Keep the timer window at least partly visible. If another window completely covers it, the countdown can stop updating and the alarm might not play.</p>
+    <p>To show the timer in an online class, share your screen in Teams or Zoom and include your computer sound. In a classroom, show the timer and play the music through the room's display and speakers.</p>
 
-    <div id="info-secondbg">
-        <div class="info-header-container">
-            <div class="info-header" id="manual-header" onclick="showTab('user-manual')">User Manual</div>
-            <div class="info-divider">|</div>
-            <div class="info-header" id="videos-header" onclick="showTab('videos')">Videos</div>
-            <div class="info-divider">|</div>
-            <div class="info-header" id="about-header" onclick="showTab('about-project')">About the Project</div>
-        </div>
-        <div id="info-set">
+    <hr>
+    <h2>When the timer ends</h2>
+    <img src="~/help/times-up.png" alt="The finished timer showing Time's up, 00:00 and Class is resuming, with Restart timer and New timer buttons." style="width:100%; max-width:800px; margin-bottom:20px;" />
+    <ul style="list-style-type: none;">
+        <li>1 - When the countdown reaches zero, the card shows <b>Time's up</b>. If the alarm is on, it plays 8 seconds before this point.</li>
+        <li>2 - Select <b>Restart timer</b> to run the same break again, or select <b>New timer</b> to set up another one.</li>
+    </ul>
 
-            <div id="user-manual" class="info-text" style="display: none;">
-                <h1>Getting Started</h1>
-                <p>The MCT Timer is a simple and intuitive web application designed to help you manage class timers.
-                    Follow these steps to get started:</p>
+    <hr>
+    <h2>Sign in to customize</h2>
+    <img src="~/help/header-buttons.png" alt="The header buttons: Home, Sign in to customize and Help, numbered 1 to 3." style="width:100%; max-width:400px; margin-bottom:20px;" />
+    <ul style="list-style-type: none;">
+        <li>1 - <b>Home</b> returns you to the start page.</li>
+        <li>2 - <b>Sign in to customize</b> opens Settings after you sign in or create an account. In Settings, you can set your default time zone and time format, and manage backgrounds.</li>
+        <li>3 - <b>Help</b> opens this page.</li>
+    </ul>
 
-                <hr>
-                <p>The preset section allows you to quickly select from pre-configured timer durations and presets to
-                    streamline your workflow.</em>
-                    <br />
-                    <img src="~/help/preset.png" alt="Preset"
-                        style="width:100%; max-width:800px; margin-bottom:20px;" />
-                </p>
+    <hr>
+    <h2>Choose default backgrounds</h2>
+    <img src="~/help/gen-bg.png" alt="The Default backgrounds settings, grouped by break type. Each background has a Details button and a Hide or Show button." style="width:100%; max-width:800px; margin-bottom:20px;" />
+    <p>In Settings, select <b>Default backgrounds</b>.</p>
+    <ul style="list-style-type: none;">
+        <li>1 - Backgrounds are grouped by break type.</li>
+        <li>2 - To see information about a background, select <b>Details</b>.</li>
+        <li>3 - To prevent a background from being displayed, select <b>Hide</b>. Hidden backgrounds are dimmed. To show one again, select <b>Show</b>.</li>
+    </ul>
 
-                <hr>
-                <p>The timer section allows you to monitor and manage your class timers effectively. You can start,
-                    pause, reset timers, and receive notifications when classes will resume.
-                    <br />
-                <img src="~/help/timer.png" alt="Timer" style="width:100%; max-width:800px; margin-bottom:20px;" />
-                </p>
+    <hr>
+    <h2>Upload your own background</h2>
+    <img src="~/help/upload.png" alt="The Upload a background form: Choose file, Break type, Describe your image (required), and Upload and Cancel buttons." style="width:100%; max-width:800px; margin-bottom:20px;" />
+    <p>In Settings, select <b>Custom backgrounds</b>. You can add up to three custom backgrounds for each break type.</p>
+    <ul style="list-style-type: none;">
+        <li>1 - Select <b>Choose file</b>, and then select a JPEG or PNG file up to 3.5 MB.</li>
+        <li>2 - In <b>Break type</b>, select the break where the background is displayed.</li>
+        <li>3 - In <b>Describe your image</b>, briefly describe the image. This field is required.</li>
+        <li>4 - Select <b>Upload</b>.</li>
+    </ul>
 
-                <hr>
-                <p>The settings section allows you to customize your timer preferences and application settings.
-                    <br />
-                <img src="~/help/top.png" alt="Top" style="width:100%; max-width:400px; margin-bottom:20px;" />
-                </p>
-
-                <hr>
-                <p>The settings section allows you to customize your timer preferences and application settings.
-                    <br />
-                <img src="~/help/preset.png" alt="Preset" style="width:100%; max-width:800px; margin-bottom:20px;" />
-                </p>
-                <hr>
-                <p>You can hide or show the background image for different timers.
-                    <br />
-                <img src="~/help/gen-bg.png" alt="Generate Background"
-                    style="width:100%; max-width:800px; margin-bottom:20px;" />
-                </p>
-
-                <hr>
-                <p>You can also upload your personal background for different timers.</p>
-                <img src="~/help/upload.png" alt="Upload" style="width:100%; max-width:800px; margin-bottom:20px;" />
-                </p>
-                <hr>
-                <p>Generate custom background with Open AI model DALLE by entering a prompt in the input box and
-                    clicking the generate button.</p>
-                <img src="~/help/generate.png" alt="Generate"
-                    style="width:100%; max-width:800px; margin-bottom:20px;" />
-            </div>
-
-            <div id="videos" class="info-text" style="display: none;">
-                <div class="video-header-row">
-                    <h1>Videos</h1>
-                 </div>
-                @if (videos.Count == 0)
-                {
-                    <p>No videos available yet.</p>
-                }
-                else
-                {
-                    <div class="video-grid">
-                        @foreach (var v in videos)
-                        {
-                            <div class="video-item">
-                                <div class="video-title">@v.Title</div>
-                                <div class="video-frame">
-                                    <video controls preload="none" poster="@v.Poster" src="@v.Url" title="@v.Title"></video>
-                                </div>
-                                <p>@v.Description</p>
-                            </div>
-                        }
-                    </div>
-                }
-            </div>
-
-            <div id="about-project" class="info-text">
-                <h1>Project Hosting</h1>
-                <p>The MCT Timer is hosted on a robust and reliable platform, the Microsoft Azure Web App. This ensures
-                    that the service is scalable, secure, and always available for users. The project is managed and
-                    maintained by the Microsoft Trainers Team, who bring their expertise and dedication to ensure its
-                    smooth operation and continuous improvement.</p>
-                <p>One of the core principles of the MCT Timer project is accessibility. The website is publicly
-                    accessible, meaning anyone can use it without any restrictions. Moreover, the service is provided
-                    free of charge, making it an invaluable resource for the MCT community and beyond.</p>
-                <h1>Features and Benefits</h1>
-                <p>
-                <ul>
-                    <li>Easy Setup: The web interface is user-friendly, allowing trainers to quickly set up timers with
-                        minimal effort.</li>
-                    <li>Real-Time Notifications: Learners are promptly informed when classes will resume, ensuring that
-                        everyone stays on schedule.</li>
-                    <li>Public Access: The site is accessible to all, fostering a collaborative and inclusive learning
-                        environment.</li>
-                    <li>Cost-Free: The service is provided at no cost, removing any financial barriers to its use.</li>
-                    <li>Background customization: The service will allowed to upload personal background for different
-                        timers and generate custom background with Open AI model DALLE</li>
-                </ul>
-                </p>
-                <h1>Feedback and Contact</h1>
-                <p>The development team values feedback and ideas from users to continually enhance the MCT Timer. To
-                    provide feedback, submit ideas, or contact the developers, please follow visit <a
-                        href="https://github.com/true-while/mct-timer/issues">GitHub repo</a></p>
-                <h1>Conclusion</h1>
-                <p>The MCT Timer project exemplifies the commitment of the Microsoft Certified Trainer community to
-                    improving educational experiences through innovative solutions. By providing a simple, accessible,
-                    and free tool to manage class timings, the project supports both trainers and learners in achieving
-                    their educational goals effectively.</p>
-            </div>
-        </div>
-
-    </div>
-
-
-@section Scripts
-{
-        <script>
-            function menuUpdate() {
-                outOfScrollPosition(document.querySelector("#gbmainbg"), document.querySelector("#menu"));
-                outOfScrollPosition(document.querySelector("#gbmainbg"), document.querySelector("#loc"));
-            }
-
-            const tabs = { "user-manual": "manual-header", "videos": "videos-header", "about-project": "about-header" };
-
-            function showTab(name) {
-                for (const [panel, header] of Object.entries(tabs)) {
-                    const on = panel === name;
-                    document.getElementById(panel).style.display = on ? "block" : "none";
-                    document.getElementById(header).classList.toggle("active", on);
-                }
-                // Keep the URL in sync so the current tab can be bookmarked or shared.
-                const hash = "#" + name;
-                if (location.hash !== hash) {
-                    history.replaceState(null, "", hash);
-                }
-            }
-
-            function fallbackCopyToClipboard(text) {
-                const ta = document.createElement("textarea");
-                ta.value = text;
-                ta.style.position = "fixed";
-                ta.style.opacity = "0";
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                try {
-                    document.execCommand("copy");
-                } catch (e) {
-                    // Clipboard access isn't available; the user can still copy manually.
-                }
-                document.body.removeChild(ta);
-            }
-
-            function copyVideoLink() {
-                const url = location.origin + location.pathname + "#videos";
-                const btn = document.getElementById("copy-video-link");
-                const showCopied = () => {
-                    if (!btn) return;
-                    const original = btn.dataset.label || btn.textContent;
-                    btn.dataset.label = original;
-                    btn.textContent = "Link copied!";
-                    btn.classList.add("copied");
-                    setTimeout(() => {
-                        btn.textContent = original;
-                        btn.classList.remove("copied");
-                    }, 2000);
-                };
-
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(url).then(showCopied).catch(() => {
-                        fallbackCopyToClipboard(url);
-                        showCopied();
-                    });
-                } else {
-                    fallbackCopyToClipboard(url);
-                    showCopied();
-                }
-            }
-
-            $(document).ready(function () {
-                document.querySelector("#gbmainbg").style.backgroundImage = "url(/bg-lib/info.jpg)";
-                menuUpdate();
-                // Open the Videos tab directly when arriving via a shared "#videos" link.
-                const initialTab = tabs[location.hash.slice(1)] ? location.hash.slice(1) : "user-manual";
-                showTab(initialTab);
-            })
-
-            $(window).resize(() => menuUpdate());
-
-        </script>
-}
+    <hr>
+    <h2>Create a background with AI</h2>
+    <img src="~/help/generate.png" alt="The Generate with AI form: Break type, Describe the image to generate (required), I'm not a robot, and Generate and Cancel buttons." style="width:100%; max-width:800px; margin-bottom:20px;" />
+    <p>In Settings, select <b>Custom backgrounds</b>, and then select <b>Generate with AI</b>. MCT Timer uses OpenAI DALL·E to create the image.</p>
+    <ul style="list-style-type: none;">
+        <li>1 - In <b>Break type</b>, select the break where the background is displayed.</li>
+        <li>2 - In <b>Describe the image to generate</b>, describe the background you want, for example, "a calm beach at sunrise." This field is required.</li>
+        <li>3 - Select <b>I'm not a robot</b>.</li>
+        <li>4 - Select <b>Generate</b>.</li>
+    </ul>
+</div>
