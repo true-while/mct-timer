@@ -16,7 +16,8 @@
             am: resumeroot.querySelector("#am"), 
             timeisup: timerroot.querySelector("#time-is-up"),
             intro: timerroot.querySelector("#intro-music"),
-            alert: timerroot.querySelector("#alert")
+            alert: timerroot.querySelector("#alert"),
+            title: document.querySelector("#timer-title")
         };
 
         this.alert = false;
@@ -27,6 +28,7 @@
         this.remainingSeconds = 0; // calculated value
         this.timezoneName;  //full time zone, should be pass outside 
         this.timezoneAbr;  //short timezone name, should be pass outside
+        this.originalTitle = this.el.title ? this.el.title.textContent : '';
 
         //stop start alerts
         this.el.alert.addEventListener("click", () => {
@@ -53,6 +55,8 @@
         //restart interval: add to the current time the timer length
         this.el.reset.addEventListener("click", () => {
             this.stop();   
+
+            this.hideTimesUp();
 
             this.originalEnd = moment.tz(this.timezoneName).add(this.originalSeconds, 'seconds');
 
@@ -127,14 +131,17 @@
 
     //start new 1sec interval
     start() {
-        if (this.remainingSeconds === 0) return;
+        if (this.remainingSeconds <= 0) return;
 
         this.interval = setInterval(() => {
             this.remainingSeconds--;
             this.updateInterfaceTime();
 
-            if (this.remainingSeconds === 0) {
+            // updateInterfaceTime() recomputes remainingSeconds from a real-time diff (a float),
+            // so it can drift past exactly 0 without ever equaling it - check <= 0 instead.
+            if (this.remainingSeconds <= 0) {
                 this.stop();
+                this.showTimesUp();
             }
         }, 1000);
 
@@ -145,6 +152,20 @@
         clearInterval(this.interval);
 
         this.interval = null;
+    }
+
+    // Switch the card into the "Time's up" state.
+    showTimesUp() {
+        if (this.el.title) {
+            this.el.title.textContent = "Time's up";
+        }
+    }
+
+    // Reverts the "Time's up" state, e.g. when the timer is restarted.
+    hideTimesUp() {
+        if (this.el.title) {
+            this.el.title.textContent = this.originalTitle;
+        }
     }
 }
 
