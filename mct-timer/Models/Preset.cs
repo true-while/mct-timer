@@ -32,5 +32,9 @@
         public string Language { get; set; }
         public bool Ampm { get; set; }
         public string CDNUrl { get; set; }
+
+        // The signed-in user's saved default time zone (Settings > Default time zone),
+        // or null if the user isn't signed in or hasn't set one.
+        public string? UserDefaultTimeZone { get; set; }
     }
 }

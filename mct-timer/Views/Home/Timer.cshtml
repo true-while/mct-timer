@@ -18,15 +18,19 @@
                     <div class="infopad">
                         
                     
-                        <div class="title" id="timer-title">remain time</div>
+                        <div class="title-row">
+                            <button type="button" id="alert-btn" aria-pressed="false" title="Turn on alarm">
+                                <img id="alert" src="/icons/bells-off.png" width="25" alt="" />
+                            </button>
+                            <div class="title" id="timer-title">remaining time</div>
+                        </div>
                         <div id="timer">
-                            <img id="alert" src="/icons/bells-off.png" width="25" />
                             <audio id="time-is-up" src="/audio/beep30.mp3"></audio>
                             <audio id="intro-music" src="/audio/intro.mp3"></audio>
-                            <div class="numbers">
+                            <div class="numbers" >
                                 <span id="timer__part1">00</span><span id="timer__devider">:</span><span id="timer__part2">00</span>
                             </div>
-                            <div>
+                            <div style="padding-top: 10px;"> 
                                 <button type="button" class="timer__btn timer__btn--music">
                                     <img class="material-icons" src="/icons/music.png" title="play music" />
                                 </button>

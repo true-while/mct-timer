@@ -176,6 +176,13 @@ body {
     font: 500 16px Segoe UI;
 }
 
+.form .password-hint {
+    display: inline-block;
+    margin: 2px 0 6px 0;
+    color: #555;
+    font: 400 14px Segoe UI;
+}
+
 .form select {
     padding: 7px 7px 6px 7px;
     margin-left: 5px;

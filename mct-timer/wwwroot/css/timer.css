@@ -2,14 +2,15 @@
     background: white;
     padding: 10px;
     border-radius: 15px;
+    width: 440px;
    
 }
 
 .ql-editor {
     font-size:18pt;
     resize: both;
-    min-width: 400px;
-    width: 400px;
+    min-width: 420px;
+    width: 420px;
     overflow-y: scroll;
     border-style: solid;
     border-width: 2px;
@@ -60,19 +61,38 @@
     padding: 10px 10px 10px 10px;
     border-radius: 20px;
     background: white;
-    width: 200px;
-    height: 200px;
+    width: 210px;
+    height: 210px;
     text-align: center;
     border: 3px solid darkgrey;
     position: relative;
 }
 
+    .infopad .title-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .infopad #alert-btn {
+        padding: 0;
+        border: none;
+        background: none;
+        box-sizing: content-box;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+    }
+
+        .infopad #alert-btn:focus-visible {
+            outline: 3px solid #0f6cbd;
+            outline-offset: 2px;
+        }
+
     .infopad #alert {
-        position: absolute;
+        display: block;
         width: 25px;
-        top: 13px;
-        left: 10px;
-        cursor:pointer;
     }
 
     .infopad .title {

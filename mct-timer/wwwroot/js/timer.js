@@ -16,7 +16,8 @@
             am: resumeroot.querySelector("#am"), 
             timeisup: timerroot.querySelector("#time-is-up"),
             intro: timerroot.querySelector("#intro-music"),
-            alert: timerroot.querySelector("#alert"),
+            alert: document.querySelector("#alert"),
+            alertBtn: document.querySelector("#alert-btn"),
             title: document.querySelector("#timer-title")
         };
 
@@ -31,17 +32,21 @@
         this.originalTitle = this.el.title ? this.el.title.textContent : '';
 
         //stop start alerts
-        this.el.alert.addEventListener("click", () => {
+        this.el.alertBtn.addEventListener("click", () => {
             if (this.alert) {
                 this.alert = false;
                 //off alert
                 this.el.timeisup.pause();
                 this.el.intro.currentTime = 0   
                 this.el.alert.src = "/icons/bells-off.png"
+                this.el.alertBtn.title = "Turn on alarm";
+                this.el.alertBtn.setAttribute("aria-pressed", "false");
             } else {
                 //on alert
                 this.alert = true;
                 this.el.alert.src = "/icons/bells-on.png"
+                this.el.alertBtn.title = "Turn off alarm";
+                this.el.alertBtn.setAttribute("aria-pressed", "true");
             }
         });
 

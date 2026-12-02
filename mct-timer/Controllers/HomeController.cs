@@ -94,6 +94,13 @@ namespace mct_timer.Controllers
                 { new PresetGroup() { Items = new List<PresetItem>() { { new PresetItem(30,PresetType.Lab) },{ new PresetItem(45, PresetType.Lab) },{ new PresetItem(60, PresetType.Lab) } } }},    //labs
                 { new PresetGroup() { Items = new List<PresetItem>() { { new PresetItem(30,PresetType.Wait) },{ new PresetItem(60, PresetType.Wait) } } }},     //wait
             };
+
+            var user = GetUserInfo();
+            if (user != null && !string.IsNullOrWhiteSpace(user.DefTZ))
+            {
+                info.UserDefaultTimeZone = user.DefTZ;
+            }
+
             return View(info);
         }
 

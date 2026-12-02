@@ -14,21 +14,40 @@ function outOfScrollPosition(root, element) {
     }
 }
 
+// Evaluates each password rule separately so callers can report exactly what's missing.
+function getPasswordRequirements(pass) {
+    pass = pass || '';
+
+    return {
+        length: pass.length >= 6,
+        upper: /[A-Z]/.test(pass),
+        lower: /[a-z]/.test(pass),
+        number: /[0-9]/.test(pass)
+    };
+}
+
 function checkpass(pass) {
+    const reqs = getPasswordRequirements(pass);
 
-    const capt = new RegExp('(?=.*[A-Z])');
-    const small = new RegExp('(?=.*[a-z])');
-    const numb = new RegExp('(?=.*\d)');
-    const lngth = new RegExp('(?=.{6})');
+    return reqs.length && reqs.upper && reqs.lower && reqs.number;
+}
 
-    if (capt.test(pass)
-        && small.test(pass)
-        && numb.test(pass)
-        && lngth.test(pass)) {
-         return true;
+// Builds a specific, actionable message listing only the unmet requirements
+// (e.g. "Password must have at least 6 characters and include a number.").
+function passwordRequirementsMessage(pass) {
+    const reqs = getPasswordRequirements(pass);
+    const missing = [];
+
+    if (!reqs.length) missing.push("at least 6 characters");
+    if (!reqs.upper) missing.push("an uppercase letter");
+    if (!reqs.lower) missing.push("a lowercase letter");
+    if (!reqs.number) missing.push("a number");
+
+    if (missing.length === 0) {
+        return "";
     }
 
-   return false;
+    return "Password must have " + missing.join(", ") + ".";
 }
 
 

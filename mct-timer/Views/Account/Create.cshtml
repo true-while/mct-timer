@@ -41,7 +41,7 @@
                 <tr><td colspan="3"><span asp-validation-for="Name" class="text-danger"></span></td></tr>
 
                 <tr>
-                    <td align="right"><label asp-for="Email" class="control-label"></label></td>
+                    <td align="right"><label asp-for="Email" class="control-label">Personal Email</label></td>
                     <td>:</td>
                     <td><input id="Email" asp-for="Email" class="form-control-text" /></td>
                 </tr>
@@ -50,8 +50,9 @@
                 <tr>
                     <td align="right"><label asp-for="Password" class="control-label"></label></td>
                     <td>:</td>
-                    <td><input asp-for="Password" id="Password" class="form-control-text" /></td>
+                    <td><input asp-for="Password" id="Password" class="form-control-text" aria-describedby="password-requirements" /></td>
                 </tr>
+                <tr><td colspan="3"><span id="password-requirements" class="password-hint">Must be at least 6 characters, and include an uppercase letter, a lowercase letter, and a number.</span></td></tr>
                 <tr><td colspan="3"><span asp-validation-for="Password" class="text-danger"></span></td></tr>
 
             </table>
@@ -104,7 +105,7 @@
              
 
                     if (!email.length > 0) {
-                        document.querySelector("#error").innerText = "Please provide your email";
+                        document.querySelector("#error").innerText = "Please provide your personal email";
                         return;
                     }
                     if (!pass.length > 0) {
@@ -117,11 +118,11 @@
                         return;
                     }
 
-                     if (checkpass(pass, document.querySelector("#error"))) {
+                     if (checkpass(pass)) {
                          formObj.submit();
                      }
                     else {
-                         document.querySelector("#error").innerText = "Password must be 6 symbols long and contains capital, small letters and numbers.";
+                         document.querySelector("#error").innerText = passwordRequirementsMessage(pass);
                     }
                     return;
                 }

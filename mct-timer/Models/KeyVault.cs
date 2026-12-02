@@ -53,6 +53,13 @@ namespace mct_timer.Models
             catch (Exception ex)
             {
                 _appInsights.TrackException(ex);
+                // Rethrow (instead of swallowing) so the real cause - e.g. missing Key Vault
+                // RBAC permission, wrong vault/key name, auth failure - surfaces directly,
+                // rather than leaving _crypto null and failing later with a confusing
+                // NullReferenceException in Encrypt/Decrypt/GetKeyPublic.
+                throw new InvalidOperationException(
+                    $"Failed to initialize Key Vault client for vault '{_keyvault}', key '{_key}'. See inner exception for details.",
+                    ex);
             }
         }
 

@@ -3,6 +3,11 @@
     // (rejects out-of-range values like "25:99").
     TIME_PATTERN = /^(0?[1-9]|1[0-2]):([0-5]?[0-9])$/;
 
+    // The signed-in user's saved default time zone (set by Index.cshtml after construction),
+    // or null if the user isn't signed in or hasn't set one. Used by the "current location"
+    // button as the preferred value before falling back to the browser-detected time zone.
+    userDefaultTimeZone = null;
+
     validationStates = [
         {
             valid: false,
@@ -64,7 +69,7 @@
         });
 
         this.el.deftz.addEventListener("click", () => {
-            const newTz = moment.tz.guess();
+            const newTz = this.userDefaultTimeZone || moment.tz.guess();
             $(this.el.timezone).val(newTz).trigger('change.select2');
             this.updateTimerForTimezoneChange(newTz);
         });
