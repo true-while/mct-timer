@@ -50,10 +50,10 @@
                     <table cellpadding="5" cellspacing="0" width="100%"><tr>
                         <td class="title" style="padding:0px">start timer:</td>
                             <td style="width:100%; display: flex; justify-content: flex-end;">
-                                <button type="button" class="type-icons" tp="coffee" aria-label="Coffee" aria-pressed="false"><img src="~/icons/coffee-b.png" alt="" /></button>
-                                <button type="button" class="type-icons" tp="lunch" aria-label="Lunch" aria-pressed="false"><img src="~/icons/lunch-b.png" alt="" /></button>
-                                <button type="button" class="type-icons" tp="lab" aria-label="Lab" aria-pressed="false"><img src="~/icons/lab-b.png" alt="" /></button>
-                                <button type="button" class="type-icons" id="def-type-icons" tp="wait" aria-label="Wait" aria-pressed="true"><img src="~/icons/wait-b.png" alt="" /></button>
+                                <button type="button" class="type-icons" tp="coffee" aria-label="Coffee" aria-pressed="false" title="Coffee"><img src="~/icons/coffee-b.png" alt="" /></button>
+                                <button type="button" class="type-icons" tp="lunch" aria-label="Lunch" aria-pressed="false" title="Lunch"><img src="~/icons/lunch-b.png" alt="" /></button>
+                                <button type="button" class="type-icons" tp="lab" aria-label="Lab" aria-pressed="false" title="Lab"><img src="~/icons/lab-b.png" alt="" /></button>
+                                <button type="button" class="type-icons" id="def-type-icons" tp="wait" aria-label="Wait" aria-pressed="true" title="Wait"><img src="~/icons/wait-b.png" alt="" /></button>
                             </td>
                         </tr>
                     </table>
@@ -61,10 +61,10 @@
                     <span>
                             <input id="brtype" type="hidden" value="wait" />
                         <input id="datevalue" type="hidden" value="" />
-                        <input id="custom-input" type="text" value="" />
+                        <input id="custom-input" type="text" value="" aria-label="Timer end time" title="Timer end time (hh:mm)" />
                     </span>
                     <span>
-                        <select id="ampm">
+                        <select id="ampm" aria-label="AM or PM" title="AM or PM">
                             <option value="AM">AM</option>
                             <option value="PM">PM</option>
                         </select>
@@ -91,7 +91,7 @@
                     {
 
                         <td>
-                            <button type="button" class="timer-choice" onclick="timer.startDefaultTimer(@item.Length, '@item.Type.ToString()')" aria-label="@item.Length min @item.Type.ToString()">
+                            <button type="button" class="timer-choice" onclick="timer.startDefaultTimer(@item.Length, '@item.Type.ToString()')" aria-label="@item.Length min @item.Type.ToString()" title="@item.Length min @item.Type.ToString()">
                             <div class="numbers">
                                 @item.Length min
                             </div>
