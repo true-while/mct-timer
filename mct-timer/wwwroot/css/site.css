@@ -69,6 +69,14 @@ body {
         cursor: pointer;
     }
 
+    /* Make keyboard focus clearly visible on the menu and location links. */
+    .menu a:focus-visible,
+    .location a:focus-visible {
+        outline: 3px solid #0f6cbd;
+        outline-offset: -2px;
+        border-radius: 10px;
+    }
+
 
 .the-progress {
     background: white;

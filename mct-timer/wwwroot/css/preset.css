@@ -18,6 +18,12 @@
     position: relative
 }
 
+    /* Make keyboard focus clearly visible on the time zone control too. */
+    .timer-defaults :focus-visible {
+        outline: 3px solid #0f6cbd;
+        outline-offset: 2px;
+    }
+
     .timer-defaults .title {
         font: 600 24px Segoe UI;
         text-align: left;
@@ -92,33 +98,57 @@
     border: 3px solid darkgray;
     position: relative
 }
+
+    /* Make keyboard focus clearly visible, even against controls that already have a dark border. */
+    .custom-timer :focus-visible {
+        outline: 3px solid #0f6cbd;
+        outline-offset: 2px;
+    }
+
     .custom-timer .type-icons {
-        width: 40px;
+        display: inline-flex;
+        align-items: center;
         padding: 3px;
         margin:3px;
         background-color: white;
         cursor: pointer;
         border: none;
+        box-sizing: content-box;
+        appearance: none;
+        -webkit-appearance: none;
+        font-family: inherit;
+    }
+
+    .custom-timer .type-icons img {
+        width: 40px;
+        height: 40px;
+        display: block;
     }
 
     .custom-timer .adds-group {
         margin-top: 10px;
+        display: flex;
+        gap: 5px;
     }
 
 .custom-timer .adds-buttons {
+    display: inline-block;
+    flex: 1;
     color: white;
-    margin-right: 5px;
     background-color: purple;
     border-radius: 10px;
     padding-left: 7px;
     padding-right: 7px;
     padding-top:5px;
     padding-bottom:5px;
-    width: 120px;
-    height: 40px;
-    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
     font: 600 15px Segoe UI;
     cursor: pointer;
+    border: none;
+    box-sizing: content-box;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .custom-timer #ampm {
@@ -135,6 +165,7 @@
 
 .custom-timer .timer-go-set {
     display: inline-flex ;
+    align-items: stretch;
     justify-content: left;
     width:100%
 }
@@ -153,16 +184,21 @@
     padding: 5px;
     margin-left: 5px;
     width: 50px;
-    height: 50px;
     display: flex;
+    align-items: center;
     justify-content: center;
     font-size: 18pt;
     vertical-align: middle;  
     cursor: pointer;
+    border: none;
+    box-sizing: content-box;
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .custom-timer #custom-input {
-    padding: 7px 7px 7px 7px;
+    padding: 8px 7px 7px 7px;
     margin: 0px;
     border-radius: 7px;
     text-align: center;
@@ -176,14 +212,25 @@
 .timer-choice {
     color: black;
     display: inline-block;
+    margin: 0;
     padding: 7px 7px 7px 7px;
     border-radius: 10px;
     background-color: white;
-    width: 127px;
-    height: 127px;
+    width: 107px;
+    height: 107px;
     text-align: center;
     border: 3px solid darkgray;
     cursor: pointer;
+    box-sizing: content-box;
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+}
+
+/* Make keyboard focus clearly visible on the preset tiles too. */
+.timer-choice:focus-visible {
+    outline: 3px solid #0f6cbd;
+    outline-offset: 2px;
 }
 
 .timer-choice .title {

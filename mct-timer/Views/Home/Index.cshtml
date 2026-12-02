@@ -2,18 +2,20 @@
 
 @{
     ViewData["Title"] = "Set your timer";
+    var isSignedIn = Context.Request.Cookies.ContainsKey("jwt");
+    var settingsLabel = isSignedIn ? "Settings" : "Sign in to customize";
 }
 
 <div id="gbmainbg" style="overflow: auto">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="back to home" onclick="javascript:location.href = '/'" />
-        <img class="option" src="~/icons/gear-w.png" title="settings" onclick="javascript:location.href='/sets'" />
-        <img class="option" src="~/icons/info-w.png" title="info" onclick="javascript:location.href='/info'" />
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="back to home" aria-current="page"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/sets" title="@settingsLabel"><img class="option" src="~/icons/gear-w.png" alt="@settingsLabel" /></a>
+        <a href="/info" title="info"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
         <div class="project-name">aka.ms/timer</div>
-    </div>
+    </nav>
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/hbQkUNNToMNu8HFx9" target="_blank">
-            <img class="option" src="~/icons/location-w.png" title="image info" />
+        <a href="https://maps.app.goo.gl/hbQkUNNToMNu8HFx9" target="_blank" rel="noopener" title="Image location (opens in a new tab)">
+            <img class="option" src="~/icons/location-w.png" alt="Image location (opens in a new tab)" />
         </a>
     </div>
 
@@ -48,10 +50,10 @@
                     <table cellpadding="5" cellspacing="0" width="100%"><tr>
                         <td class="title" style="padding:0px">start timer:</td>
                             <td style="width:100%; display: flex; justify-content: flex-end;">
-                                <img class="type-icons" src="~/icons/coffee-b.png"  tp="coffee"/>
-                                <img class="type-icons" src="~/icons/lunch-b.png" tp="lunch"/>                                
-                                <img class="type-icons" src="~/icons/lab-b.png" tp="lab" />
-                                <img class="type-icons" id="def-type-icons" src="~/icons/wait-b.png" tp="wait" />
+                                <button type="button" class="type-icons" tp="coffee" aria-label="Coffee" aria-pressed="false"><img src="~/icons/coffee-b.png" alt="" /></button>
+                                <button type="button" class="type-icons" tp="lunch" aria-label="Lunch" aria-pressed="false"><img src="~/icons/lunch-b.png" alt="" /></button>
+                                <button type="button" class="type-icons" tp="lab" aria-label="Lab" aria-pressed="false"><img src="~/icons/lab-b.png" alt="" /></button>
+                                <button type="button" class="type-icons" id="def-type-icons" tp="wait" aria-label="Wait" aria-pressed="true"><img src="~/icons/wait-b.png" alt="" /></button>
                             </td>
                         </tr>
                     </table>
@@ -68,14 +70,14 @@
                         </select>
                     </span>
 
-                        <span class="button" id="go" style="width:200px"><b>START</b></span>
+                        <button type="button" class="button" id="go" style="width:200px"><b>START</b></button>
                 </div>
                 <div class="adds-group">
-                    <span class="adds-buttons" id="tophour">top hour</span>
-                        <span class="adds-buttons" id="plus1">+1 min</span>
-                    <span class="adds-buttons" id="minus1">-1 min</span>
-                        <span class="adds-buttons" id="plus5">+5 min</span>
-                        <span class="adds-buttons" id="plus10">+10 min</span>
+                    <button type="button" class="adds-buttons" id="tophour">top hour</button>
+                    <button type="button" class="adds-buttons" id="plus1">+1 min</button>
+                    <button type="button" class="adds-buttons" id="minus1">-1 min</button>
+                    <button type="button" class="adds-buttons" id="plus5">+5 min</button>
+                    <button type="button" class="adds-buttons" id="plus10">+10 min</button>
                 </div>
             </div>
         </div>
@@ -89,14 +91,14 @@
                     {
 
                         <td>
-                            <div class="timer-choice" onclick="timer.startDefaultTimer(@item.Length, '@item.Type.ToString()')">
+                            <button type="button" class="timer-choice" onclick="timer.startDefaultTimer(@item.Length, '@item.Type.ToString()')" aria-label="@item.Length min @item.Type.ToString()">
                             <div class="numbers">
                                 @item.Length min
                             </div>
                             <div class="title">
-                                <img src="/icons/@item.Type.ToString()-b.png" />
+                                <img src="/icons/@item.Type.ToString()-b.png" alt="" />
                             </div>
-                        </div>
+                        </button>
                         </td>                        
                     }
                 </tr>

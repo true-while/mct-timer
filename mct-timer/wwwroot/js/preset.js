@@ -48,8 +48,12 @@
         this.el.btypes.forEach(btn => {
             btn.addEventListener("click",
                 function () {
-                    btn.parentElement.querySelectorAll('.type-icons').forEach(otherbtn => { otherbtn.style.border = 'none'; });
+                    btn.parentElement.querySelectorAll('.type-icons').forEach(otherbtn => {
+                        otherbtn.style.border = 'none';
+                        otherbtn.setAttribute('aria-pressed', 'false');
+                    });
                     btn.style.border = '3px solid black';
+                    btn.setAttribute('aria-pressed', 'true');
                     document.querySelector("#brtype").value = btn.getAttribute('tp');                });
         });
 
