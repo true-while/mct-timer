@@ -1,4 +1,8 @@
 ﻿class Preset {
+    // Matches a 12-hour time with 1- or 2-digit hour/minute, e.g. "9:5", "09:05", "12:30"
+    // (rejects out-of-range values like "25:99").
+    TIME_PATTERN = /^(0?[1-9]|1[0-2]):([0-5]?[0-9])$/;
+
     validationStates = [
         {
             valid: false,
@@ -10,7 +14,7 @@
         },
         {
             valid: false,
-            message: 'please provide valid time in format {hours:minutes}',
+            message: 'Enter a time in hh:mm format',
         },
         {
             valid: false,
@@ -26,6 +30,8 @@
         
         this.el = {
             input: root.querySelector("#custom-input"),
+            error: root.querySelector("#custom-input-error"),
+            card: root.querySelector(".custom-timer"),
             ampm: root.querySelector("#ampm"),
             timezone: root.querySelector("#timezone"),
             go: root.querySelector("#go"),
@@ -170,6 +176,14 @@
             this.onDurationFieldChanged();
         });
 
+        this.el.input.addEventListener("blur", () => {
+            this.onDurationFieldChanged();
+        });
+
+        this.el.ampm.addEventListener("change", () => {
+            this.onDurationFieldChanged();
+        });
+
         this.el.plus1.addEventListener("click", () => {
             this.addMinutes(1);
         });
@@ -187,6 +201,11 @@
         });
 
         this.el.tophour.addEventListener("click", () => {
+            if (!this.hasValidDuration()) {
+                this.el.input.focus();
+                return;
+            }
+
             const currrentDuration = this.getTimerDuration().tz(this.tz, true);
 
             try {
@@ -206,7 +225,7 @@
             this.durationFieldUpdated();
 
             if (!this.getValidationState().valid) {
-                alert(this.getValidationState().message);
+                this.el.input.focus();
                 return;
             }
 
@@ -244,10 +263,24 @@
     setValidationState(state) {
         this.state = state;
 
-        if (this.getValidationState().valid) {
-            this.el.input.style.color = "black";
-        } else {
-            this.el.input.style.color = "red";
+        const valid = this.getValidationState().valid;
+
+        this.el.input.style.color = valid ? "black" : "red";
+        this.el.input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+
+        if (this.el.error) {
+            if (valid) {
+                this.el.error.textContent = '';
+                this.el.error.classList.remove('visible');
+            } else {
+                this.el.error.textContent = this.getValidationState().message;
+                this.el.error.classList.add('visible');
+            }
+        }
+
+        // Make room so the error bubble doesn't cover the quick-add buttons below it.
+        if (this.el.card) {
+            this.el.card.classList.toggle('has-error', !valid);
         }
     }
 
@@ -256,7 +289,12 @@
     }
 
     durationFieldUpdated() {
-        
+
+        if (!this.TIME_PATTERN.test(this.el.input.value)) {
+            this.setValidationState(this.STATE_INVALID);
+            return;
+        }
+
         const durationMoment = this.getTimerDuration().tz(this.tz,true); //moment(duration, 'hh:mm');
 
         if (!durationMoment.isValid()) {
@@ -278,8 +316,21 @@
         this.timerDuration = minutes;
     }
 
+    // Zero-pads a time like "1:5" or "1:50" to "01:05"/"01:50" so it always matches the
+    // strict "hh:mm" format moment expects, regardless of how the user typed it.
+    normalizeTimeInput(value) {
+        const match = this.TIME_PATTERN.exec(value);
+        if (!match) {
+            return value;
+        }
+        return match[1].padStart(2, '0') + ':' + match[2].padStart(2, '0');
+    }
+
     getTimerDuration() {
-        return moment(this.el.datevalue.value + ' ' + this.el.input.value + ' ' + this.el.ampm.value, 'YYYY-MM-DD hh:mm A');
+        // Strict parsing so an out-of-range value (e.g. "25:99") is flagged invalid
+        // instead of being silently rolled over into a different, unintended time.
+        const normalizedTime = this.normalizeTimeInput(this.el.input.value);
+        return moment(this.el.datevalue.value + ' ' + normalizedTime + ' ' + this.el.ampm.value, 'YYYY-MM-DD hh:mm A', true);
     }
     
     setTimerDuration(duration) {
@@ -291,7 +342,17 @@
     }
 
 
+    hasValidDuration() {
+        this.durationFieldUpdated();
+        return this.getValidationState().valid;
+    }
+
     addMinutes(quantity) {
+        if (!this.hasValidDuration()) {
+            this.el.input.focus();
+            return;
+        }
+
         try {
             const currentDuration = this.getTimerDuration().tz(this.tz, true);
             const newDuration = new moment(currentDuration).add(quantity, 'm');

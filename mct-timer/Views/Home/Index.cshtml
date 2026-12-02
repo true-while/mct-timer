@@ -58,10 +58,11 @@
                         </tr>
                     </table>
                 <div class="timer-go-set">
-                    <span>
+                    <span style="position:relative;">
                             <input id="brtype" type="hidden" value="wait" />
                         <input id="datevalue" type="hidden" value="" />
-                        <input id="custom-input" type="text" value="" aria-label="Timer end time" title="Timer end time (hh:mm)" />
+                        <input id="custom-input" type="text" value="" aria-label="Timer end time" title="Timer end time (hh:mm)" aria-describedby="custom-input-error" aria-invalid="false" />
+                        <span id="custom-input-error" class="field-error" role="alert"></span>
                     </span>
                     <span>
                         <select id="ampm" aria-label="AM or PM" title="AM or PM">
