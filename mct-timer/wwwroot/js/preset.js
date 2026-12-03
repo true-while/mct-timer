@@ -177,14 +177,8 @@
 
         // Note: timezone change is now handled by Select2:select and def-tz button events via updateTimerForTimezoneChange()
 
-        this.el.input.addEventListener("change", () => {
-            this.onDurationFieldChanged();
-        });
-
-        this.el.input.addEventListener("blur", () => {
-            this.onDurationFieldChanged();
-        });
-
+        // The time input is validated only when an action button (START, top hour, +/- min)
+        // is clicked, not on change/blur, so the error doesn't appear before the click lands.
         this.el.ampm.addEventListener("change", () => {
             this.onDurationFieldChanged();
         });
@@ -347,9 +341,14 @@
     }
 
 
+    // Only checks that the typed time is well-formed. The "must be in the future" check is
+    // deferred until after a quick-add button has adjusted the time.
     hasValidDuration() {
-        this.durationFieldUpdated();
-        return this.getValidationState().valid;
+        if (!this.TIME_PATTERN.test(this.el.input.value) || !this.getTimerDuration().isValid()) {
+            this.setValidationState(this.STATE_INVALID);
+            return false;
+        }
+        return true;
     }
 
     addMinutes(quantity) {
