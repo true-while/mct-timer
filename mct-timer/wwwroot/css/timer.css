@@ -2,8 +2,9 @@
     background: white;
     padding: 10px;
     border-radius: 15px;
-    width: 440px;
-   
+    width: fit-content;
+    min-width: 440px;
+    box-sizing: border-box;
 }
 
 .ql-editor {
